@@ -1505,6 +1505,43 @@ section.integrations-marquee { contain-intrinsic-size: auto 220px; }
   transition: opacity 0.7s ease-out, visibility 0s linear 0.7s;
 }
 
+/* Escena 3D como FONDO entre 768 y 1279 px.
+   La rejilla del hero solo tiene dos columnas desde xl (1280 px); por debajo
+   la escena caía debajo del texto y partía la sección en dos. En ese rango
+   pasa a ser el fondo del propio bloque: atenuada, detrás del texto (que
+   lleva z-10) y sin capturar el ratón. Se posiciona contra .container-page,
+   que ahí solo mide lo que ocupa el texto; por eso no usa inset:0 (dejaría
+   el modelo aplastado en una franja) sino una banda de 90vh centrada sobre
+   él, que es también el centro vertical de la sección.
+   Es solo CSS — el elemento no se mueve del DOM — así que cruzar el
+   breakpoint no remonta ni vuelve a descargar la escena Spline. */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .hero-scene {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 90vh;
+    transform: translateY(-50%);
+    z-index: 0;
+    opacity: 0.3;
+    pointer-events: none;
+    border-radius: 0;
+  }
+  .hero-scene .spline-container {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  /* .spline-container canvas fuerza pointer-events:auto para la escena
+     interactiva; como fondo no debe capturar nada ni cambiar el cursor. */
+  .hero-scene .spline-container canvas {
+    pointer-events: none !important;
+    cursor: default !important;
+  }
+}
+
 /* ───── Integrations marquee ─────
  * Seamless infinite horizontal loop. The track contains the logos list duplicated;
  * translating from 0 → -50% lands on an identical position, producing zero seam.

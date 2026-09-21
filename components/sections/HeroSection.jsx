@@ -21,10 +21,10 @@ function StatNumber({ target, suffix, label, enabled }) {
 
   return (
     <div ref={ref} className="text-center">
-      <div className="text-3xl font-bold text-black dark:text-white tabular-nums">
+      <div className="text-2xl md:text-3xl font-bold text-black dark:text-white tabular-nums">
         {value}{suffix}
       </div>
-      <div className="text-sm text-slate-600 dark:text-slate-400 mt-1 transition-colors duration-300">
+      <div className="text-xs md:text-sm text-slate-600 dark:text-slate-400 mt-1 transition-colors duration-300">
         {label}
       </div>
     </div>
@@ -47,10 +47,20 @@ function Typewriter({ text, active }) {
 
     // Reservar la altura del párrafo completo antes de vaciarlo: escribir letra
     // a letra hacía crecer el <p> línea a línea y empujaba estadísticas y
-    // botones (CLS 0,10 medido solo por esto). Con la altura fijada, nada se mueve.
+    // botones (CLS 0,10 medido solo por esto). La reserva se limpia antes de
+    // medir y se recalcula al redimensionar: sin eso, al ensanchar la ventana el
+    // párrafo conservaba la altura de cuando ocupaba más líneas y dejaba un hueco
+    // muerto sobre el botón de CV (y volvía a crecer al cambiar de idioma).
     const parent = el.parentElement;
-    el.textContent = text;
-    if (parent) parent.style.minHeight = `${parent.offsetHeight}px`;
+    const reserveHeight = () => {
+      if (!parent) return;
+      const typed = el.textContent;
+      parent.style.minHeight = '';
+      el.textContent = text;
+      parent.style.minHeight = `${parent.offsetHeight}px`;
+      el.textContent = typed;
+    };
+    reserveHeight();
 
     el.textContent = '';
     let i = 0;
@@ -66,7 +76,20 @@ function Typewriter({ text, active }) {
       if (i < text.length) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+
+    let resizeTimer;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(reserveHeight, 150);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(resizeTimer);
+      window.removeEventListener('resize', onResize);
+      if (parent) parent.style.minHeight = '';
+    };
   }, [text, active]);
 
   return <span ref={ref}>{text}</span>;
@@ -156,11 +179,14 @@ const HeroSection = React.memo(({ shouldLoadSpline }) => {
   const showSpline = sceneMode === 'spline' && !sceneFailed;
 
   return (
-    <section ref={heroSectionRef} id="home" className="min-h-screen flex items-center justify-center relative pt-4 md:pt-16 bg-transparent z-10">
+    // max-md:pb-14 — la barra de navegación móvil es fixed y tapa los últimos
+    // ~57 px del viewport. Sin ese padding, items-center centra el bloque en
+    // 100vh y en pantallas cortas (360×640) las estadísticas quedan debajo.
+    <section ref={heroSectionRef} id="home" className="min-h-screen flex items-center justify-center relative pt-4 max-md:pb-14 md:pt-16 bg-transparent z-10">
       <div className="container-page w-full relative z-10">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 items-center">
           {/* Contenido de texto - Izquierda */}
-          <div className="text-center lg:text-left">
+          <div className="relative z-10 text-center xl:text-left">
             <p className="text-2xl md:text-3xl text-black dark:text-slate-100 mb-2 font-medium transition-colors duration-300">
               {t('hero.name')}
             </p>
@@ -169,13 +195,13 @@ const HeroSection = React.memo(({ shouldLoadSpline }) => {
               className="hero-title text-display text-black dark:text-white mb-6"
               enabled={bootDone}
             />
-            <p className="text-body-lg text-slate-600 dark:text-slate-100 max-w-prose mx-auto lg:mx-0 mb-8 min-h-[80px] text-pretty hyphens-auto transition-colors duration-300">
+            <p className="text-body-lg text-slate-600 dark:text-slate-100 max-w-prose mx-auto xl:mx-0 mb-5 md:mb-6 min-h-[80px] text-pretty hyphens-auto transition-colors duration-300">
               <Typewriter text={fullText} active={bootDone} />
               <span className="animate-pulse">|</span>
             </p>
 
             {/* Boton CV y Redes Sociales */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8 max-[424px]:flex-col">
+            <div className="flex flex-wrap items-center justify-center xl:justify-start gap-4 mb-5 md:mb-8 max-[424px]:flex-col">
               <a
                 href={CV.href}
                 download={CV.downloadName}
@@ -234,7 +260,7 @@ const HeroSection = React.memo(({ shouldLoadSpline }) => {
             </div>
 
             {/* Estadisticas */}
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-3 gap-3 md:gap-6">
               {[
                 { target: 2, suffix: '+', label: t('hero.stats.experience') },
                 { target: 15, suffix: '+', label: t('hero.stats.projects') },
@@ -250,9 +276,12 @@ const HeroSection = React.memo(({ shouldLoadSpline }) => {
               Spline se monta encima con opacidad 0 y se funde al estar lista.
               Si la política decide 'galaxy' (red lenta, saveData, equipo débil)
               o la escena falla, la galaxia se queda. En mobile (<768) no hay nada.
-              Sin altura fija: .spline-container usa aspect-ratio 1/1. */}
+              Sin altura fija: .spline-container usa aspect-ratio 1/1.
+              Entre 768 y 1279 px la rejilla es de UNA columna y la escena caía
+              debajo del texto: `.hero-scene` (globals.css) la convierte ahí en
+              fondo atenuado del bloque, sin moverla del DOM (no se remonta). */}
           {shouldLoadSpline && (
-            <div className={`hidden md:block relative w-full overflow-hidden rounded-2xl${isHeroInView ? '' : ' spline-paused'}`}>
+            <div className={`hero-scene hidden md:block relative w-full overflow-hidden rounded-2xl${isHeroInView ? '' : ' spline-paused'}`}>
               <div className="relative spline-container">
                 <div
                   className={`hero-galaxy absolute inset-0${sceneReady ? ' hero-galaxy--hidden' : ''}`}
