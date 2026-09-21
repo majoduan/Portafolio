@@ -67,10 +67,13 @@ const NavigationBar = React.memo(() => {
         </div>
       </nav>
 
-      {/* ─── Mobile Navigation — bottom fixed, integra Theme + Lang toggles ─── */}
+      {/* ─── Mobile Navigation — bottom fixed, integra Theme + Lang toggles ───
+           Se oculta al bajar y vuelve al subir (mismo useScrollDirection que el
+           nav de escritorio); aquí sale por abajo. has-[:focus-visible] lo
+           devuelve si se llega a un enlace con el teclado estando oculto. */}
       <nav
-        className={`md:hidden fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-[var(--nav-bg)] backdrop-blur-md border-t border-slate-200 dark:border-white/20 z-50 transition duration-300 pb-[env(safe-area-inset-bottom)] ${
-          isModalOpen ? 'translate-y-full' : 'translate-y-0'
+        className={`md:hidden fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-[var(--nav-bg)] backdrop-blur-md border-t border-slate-200 dark:border-white/20 z-50 transition duration-300 pb-[env(safe-area-inset-bottom)] has-[:focus-visible]:!translate-y-0 ${
+          hidden || isModalOpen ? 'translate-y-full' : 'translate-y-0'
         }`}
         aria-label="Main navigation"
       >

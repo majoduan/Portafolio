@@ -226,10 +226,15 @@ const AboutGlobe = React.memo(() => {
   }, [theme]);
 
   return (
+    // Caja acotada y centrada en lugar de `inset-0`: la sección ocupa ahora el
+    // alto del viewport y, con inset-0, en tablet vertical la esfera pasaba de
+    // ~450 px a ~980 px (se veía un fragmento, sin el marcador de Quito).
+    // max(28rem, 45vw) reproduce el tamaño que tenía cuando la sección medía lo
+    // que su contenido, y el min(100%) evita desbordarla en pantallas bajas.
     <div
       ref={wrapRef}
       aria-hidden="true"
-      className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+      className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[min(100%,max(28rem,45vw))] z-0 pointer-events-none overflow-hidden"
     >
       <canvas ref={canvasRef} />
       {/* Scrim adaptativo al tema: mejora la legibilidad del texto sobre el globo */}

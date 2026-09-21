@@ -1,12 +1,10 @@
 'use client';
 
 import { useTranslation } from '../../hooks/useTranslation';
-import { Briefcase, Linkedin, Github, Mail } from 'lucide-react';
 import RotatingTitle from '../../components/RotatingTitle';
 import WorkTimeline from '../../components/WorkTimeline';
 import EducationSection from '../../components/EducationSection';
 import AboutGlobe from '../../components/sections/AboutGlobe';
-import { SOCIAL, CV } from '../../data/social';
 
 const experienceItems = [
   { key: 'greenlight',       logos: ['/media/work-education/greenlight-120w.avif', '/media/work-education/anyoneai-120w.avif'], present: true },
@@ -27,69 +25,24 @@ export default function AboutPage() {
   return (
     <div className="page-top">
 
-      {/* Intro — hero del about: spacing ORIGINAL (--hero-gap-sm) + globo SCALE 1.18 */}
-      <section className="py-[var(--hero-gap-sm)] relative z-10 bg-transparent">
+      {/* Intro — hero del about. Ocupa el alto visible (viewport menos el
+          padding de .page-top) con el contenido centrado, como el hero de la
+          home: si no, la sección mide lo que su texto (~450 px) y en tablet
+          sobraban ~600 px con el título de Experiencia asomando. max-md:pb-14
+          descuenta la barra de navegación móvil, que es fixed y tapa ~57 px.
+          En móvil se descuenta además la barra de navegación, que es fixed y
+          tapa los últimos ~57 px, para que el bloque quede centrado en lo que
+          de verdad se ve. */}
+      <section className="min-h-[calc(100vh-var(--page-pt))] max-md:min-h-[calc(100vh-var(--page-pt)-3.5rem)] flex items-center py-[var(--hero-gap-sm)] relative z-10 bg-transparent">
         <AboutGlobe />
         <div className="container-prose text-center relative z-10">
           <p className="text-xl md:text-2xl lg:text-3xl text-black dark:text-slate-100 mb-2 font-medium transition-colors duration-300">
             {t('hero.name')}
           </p>
           <RotatingTitle titles={t('hero.titles')} />
-          <p className="text-base md:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed transition-colors duration-300">
+          <p className="text-base md:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed transition-colors duration-300">
             {t('about.intro.bio')}
           </p>
-
-          {/* CV Button + Social Links */}
-          <div className="flex flex-wrap items-center justify-center gap-4 max-[424px]:flex-col">
-            <a
-              href={CV.href}
-              download={CV.downloadName}
-              className="swap-btn"
-              ref={(el) => {
-                if (el) {
-                  const text = el.querySelector('.swap-btn-text');
-                  if (text) el.style.setProperty('--swap-text-w', `${text.offsetWidth}px`);
-                  el.style.setProperty('--swap-btn-w', `${el.offsetWidth}px`);
-                }
-              }}
-            >
-              <span className="swap-btn-bg" />
-              <span className="swap-btn-icon">
-                <Briefcase className="w-5 h-5 text-white" />
-              </span>
-              <span className="swap-btn-text">
-                {t('hero.downloadCV')}
-              </span>
-            </a>
-
-            <div className="flex gap-3">
-              <a
-                href={SOCIAL.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="w-12 h-12 rounded-full border-2 border-black dark:border-white flex items-center justify-center transition-all duration-300 transform hover:scale-105 hover:bg-black dark:hover:bg-white group/icon shadow-card"
-              >
-                <Linkedin className="w-5 h-5 text-black dark:text-white group-hover/icon:text-white dark:group-hover/icon:text-black" aria-hidden="true" />
-              </a>
-              <a
-                href={SOCIAL.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                className="w-12 h-12 rounded-full border-2 border-black dark:border-white flex items-center justify-center transition-all duration-300 transform hover:scale-105 hover:bg-black dark:hover:bg-white group/icon shadow-card"
-              >
-                <Github className="w-5 h-5 text-black dark:text-white group-hover/icon:text-white dark:group-hover/icon:text-black" aria-hidden="true" />
-              </a>
-              <a
-                href={`mailto:${SOCIAL.email}`}
-                aria-label="Email Mateo"
-                className="w-12 h-12 rounded-full border-2 border-black dark:border-white flex items-center justify-center transition-all duration-300 transform hover:scale-105 hover:bg-black dark:hover:bg-white group/icon shadow-card"
-              >
-                <Mail className="w-5 h-5 text-black dark:text-white group-hover/icon:text-white dark:group-hover/icon:text-black" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
