@@ -262,7 +262,7 @@ const HeroSection = React.memo(({ shouldLoadSpline }) => {
             {/* Estadisticas */}
             <div className="grid grid-cols-3 gap-3 md:gap-6">
               {[
-                { target: 2, suffix: '+', label: t('hero.stats.experience') },
+                { target: 3, suffix: '+', label: t('hero.stats.experience') },
                 { target: 15, suffix: '+', label: t('hero.stats.projects') },
                 { target: 30, suffix: '+', label: t('hero.stats.technologies') }
               ].map((stat, i) => (
