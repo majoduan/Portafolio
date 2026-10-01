@@ -13,7 +13,15 @@ const TypefaceTitle = React.memo(function TypefaceTitle({ text, className, enabl
   const ref = useRef(null);
   const value = String(text ?? '');
 
-  useTypefaceCycle(ref, HERO_CYCLE_FONTS, { text: value, enabled });
+  // Ritmo del hero: 1,5 s hasta la primera ráfaga y 5–8 s quieto entre ráfagas
+  // (los valores por defecto del hook son 3 s y 10–15 s).
+  useTypefaceCycle(ref, HERO_CYCLE_FONTS, {
+    text: value,
+    enabled,
+    initialDelay: 1500,
+    deadTimeMin: 5000,
+    deadTimeMax: 8000,
+  });
 
   return (
     <h1 ref={ref} className={className}>
