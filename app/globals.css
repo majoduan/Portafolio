@@ -616,6 +616,8 @@ html:not(.dark) .spline-container > div {
   to   { transform: translateX(0); }
 }
 
+/* Título rotativo de /about. --title-slide-ms la fija RotatingTitle en cada
+   paso: rápido dentro de la ráfaga, 600 ms en el aterrizaje final. */
 .rotating-title-stack {
   display: grid;
   grid-template-columns: 1fr;
@@ -625,12 +627,12 @@ html:not(.dark) .spline-container > div {
 }
 
 .rotating-title-leaving {
-  animation: titleSlideOutLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: titleSlideOutLeft var(--title-slide-ms, 600ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
   will-change: transform;
   backface-visibility: hidden;
 }
 .rotating-title-incoming {
-  animation: titleSlideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: titleSlideInRight var(--title-slide-ms, 600ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
   will-change: transform;
   backface-visibility: hidden;
 }
