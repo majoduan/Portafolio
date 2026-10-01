@@ -636,6 +636,29 @@ html:not(.dark) .spline-container > div {
   will-change: transform;
   backface-visibility: hidden;
 }
+/* Temblor del título rotativo: tres vaivenes que se apagan, pausados y con
+   algo de recorrido. La salida va izquierda → derecha → izquierda y la
+   llegada, invertida, derecha → izquierda → derecha.
+   Ambas terminan en 0 para enlazar sin saltos con el deslizamiento.
+   Amplitud en em: escala con el tamaño del título. */
+@keyframes titleShakeRightFirst {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(0.1em); }
+  50% { transform: translateX(-0.07em); }
+  75% { transform: translateX(0.04em); }
+}
+@keyframes titleShakeLeftFirst {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-0.1em); }
+  50% { transform: translateX(0.07em); }
+  75% { transform: translateX(-0.04em); }
+}
+.rotating-title-shake-out {
+  animation: titleShakeLeftFirst 600ms ease-in-out both;
+}
+.rotating-title-shake-in {
+  animation: titleShakeRightFirst 600ms ease-in-out both;
+}
 .rotating-title-idle {
   transform: translateX(0);
 }
