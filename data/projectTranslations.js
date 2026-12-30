@@ -291,72 +291,132 @@ export const getProjectsData = (t) => [
   }
 ];
 
-// Helper function to get translated certificates data
+// Helper function to get translated certificates data.
+// The order matters: desktop shows 3 per page, so every 3 entries form one page
+// (3 pages of AI, 1 of education, 1 of everything else).
+// `background` is the certificate's own bottom-edge colour; the title band under
+// the image uses it so both read as one piece. `darkText` is for white
+// certificates. `verifyUrl` is optional.
 export const getCertificatesData = (t) => [
-  {
-    title: t('certificates.items.claudeCode101.title'),
-    org: t('certificates.items.claudeCode101.org'),
-    icon: "🤖",
-    slug: "anthropic-claude-code-101"
-  },
-  {
-    title: t('certificates.items.aiLimitations.title'),
-    org: t('certificates.items.aiLimitations.org'),
-    icon: "🧠",
-    slug: "anthropic-ai-limitations"
-  },
   {
     title: t('certificates.items.claudeCodeAction.title'),
     org: t('certificates.items.claudeCodeAction.org'),
     icon: "⚡",
-    slug: "anthropic-claude-code-action"
+    slug: "claude-code-in-action",
+    background: "#629987",
+    verifyUrl: "https://academy.claude.com/verify/16876b1802dd26fce3b8952a83c8938e"
   },
   {
-    title: t('certificates.items.claudeCowork.title'),
-    org: t('certificates.items.claudeCowork.org'),
-    icon: "🤝",
-    slug: "anthropic-claude-cowork"
+    title: t('certificates.items.mcp.title'),
+    org: t('certificates.items.mcp.org'),
+    icon: "🔌",
+    slug: "claude-model-context-protocol",
+    background: "#629987",
+    verifyUrl: "https://academy.claude.com/verify/a5a24b5de0b7517d15a9dc8f458e7bd8"
   },
   {
     title: t('certificates.items.agentSkills.title'),
     org: t('certificates.items.agentSkills.org'),
     icon: "🛠️",
-    slug: "anthropic-agent-skills"
+    slug: "claude-agent-skills",
+    background: "#629987",
+    verifyUrl: "https://academy.claude.com/verify/07d96a43116e5c179808af0f37c5912c"
+  },
+  {
+    title: t('certificates.items.claudeCode101.title'),
+    org: t('certificates.items.claudeCode101.org'),
+    icon: "🤖",
+    slug: "claude-code-101",
+    background: "#D97757",
+    verifyUrl: "https://academy.claude.com/verify/b5206129b4f893bfd4ddcfe4d997936c"
+  },
+  {
+    title: t('certificates.items.aiFluency.title'),
+    org: t('certificates.items.aiFluency.org'),
+    icon: "🧭",
+    slug: "claude-ai-fluency-framework",
+    background: "#D97757",
+    verifyUrl: "https://academy.claude.com/verify/a00cc3faf4a83ae0322dc365da44391f"
+  },
+  {
+    title: t('certificates.items.aiLimitations.title'),
+    org: t('certificates.items.aiLimitations.org'),
+    icon: "🧠",
+    slug: "claude-ai-capabilities-limitations",
+    background: "#D97757",
+    verifyUrl: "https://academy.claude.com/verify/c6c45364496d71058356b9260ac8ed01"
+  },
+  {
+    title: t('certificates.items.claudeCowork.title'),
+    org: t('certificates.items.claudeCowork.org'),
+    icon: "🤝",
+    slug: "claude-cowork",
+    background: "#629987",
+    verifyUrl: "https://academy.claude.com/verify/0af52fd7b33dcd5ec016042f096b27b8"
+  },
+  {
+    title: t('certificates.items.claudeTag.title'),
+    org: t('certificates.items.claudeTag.org'),
+    icon: "💬",
+    slug: "claude-tag",
+    background: "#827DBD",
+    verifyUrl: "https://academy.claude.com/verify/00c4d6359f68b371b3a49613254d7a7f"
+  },
+  {
+    title: t('certificates.items.claude101.title'),
+    org: t('certificates.items.claude101.org'),
+    icon: "🤖",
+    slug: "claude-101",
+    background: "#D97757",
+    verifyUrl: "https://academy.claude.com/verify/4621ad1200187504f18f1053b5d6134e"
+  },
+  {
+    title: t('certificates.items.efset.title'),
+    org: t('certificates.items.efset.org'),
+    icon: "🗣️",
+    slug: "ef-set-english",
+    background: "#FFFFFF",
+    darkText: true,
+    verifyUrl: "https://cert.efset.org/5xr1oC"
   },
   {
     title: t('certificates.items.epn.title'),
     org: t('certificates.items.epn.org'),
     icon: "🏆",
-    slug: "epn-award"
+    slug: "epn-award",
+    background: "#F0F0F0",
+    darkText: true
   },
   {
     title: t('certificates.items.epnFinal.title'),
     org: t('certificates.items.epnFinal.org'),
     icon: "🎓",
-    slug: "epn-final-award"
-  },
-  {
-    title: t('certificates.items.cisco.title'),
-    org: t('certificates.items.cisco.org'),
-    icon: "🌐",
-    slug: "cisco-networking"
-  },
-  {
-    title: t('certificates.items.digital.title'),
-    org: t('certificates.items.digital.org'),
-    icon: "🚀",
-    slug: "digital-transformation"
+    slug: "epn-final-award",
+    background: "#F0F0F0",
+    darkText: true
   },
   {
     title: t('certificates.items.scrum.title'),
     org: t('certificates.items.scrum.org'),
     icon: "⚡",
-    slug: "scrum-foundation"
+    slug: "scrum-foundation",
+    background: "#FFFFFF",
+    darkText: true
+  },
+  {
+    title: t('certificates.items.cisco.title'),
+    org: t('certificates.items.cisco.org'),
+    icon: "🌐",
+    slug: "cisco-networking",
+    background: "#FFFFFF",
+    darkText: true,
+    verifyUrl: "https://www.credly.com/go/3x6MjDN3"
   },
   {
     title: t('certificates.items.ieeextreme.title'),
     org: t('certificates.items.ieeextreme.org'),
     icon: "💻",
-    slug: "ieeextreme-certificate"
+    slug: "ieeextreme-certificate",
+    background: "#1B71AA"
   }
 ];

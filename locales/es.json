@@ -192,46 +192,64 @@
   },
   "certificates": {
     "title": "Certificados & Reconocimientos",
+    "verify": "Verificar",
+    "verifyLabel": "Verificar certificado",
     "items": {
-      "claudeCode101": {
-        "title": "Claude Code 101",
-        "org": "Anthropic Academy"
-      },
-      "aiLimitations": {
-        "title": "Capacidades y Limitaciones de la IA",
-        "org": "Anthropic Academy"
-      },
       "claudeCodeAction": {
         "title": "Claude Code en Acción",
-        "org": "Anthropic Academy"
+        "org": "Claude Academy"
       },
-      "claudeCowork": {
-        "title": "Introducción a Claude Cowork",
-        "org": "Anthropic Academy"
+      "mcp": {
+        "title": "Introducción a Model Context Protocol",
+        "org": "Claude Academy"
       },
       "agentSkills": {
         "title": "Introducción a Agent Skills",
-        "org": "Anthropic Academy"
+        "org": "Claude Academy"
+      },
+      "claudeCode101": {
+        "title": "Claude Code 101",
+        "org": "Claude Academy"
+      },
+      "aiFluency": {
+        "title": "AI Fluency: Marco y Fundamentos",
+        "org": "Claude Academy"
+      },
+      "aiLimitations": {
+        "title": "Capacidades y Limitaciones de la IA",
+        "org": "Claude Academy"
+      },
+      "claudeCowork": {
+        "title": "Introducción a Claude Cowork",
+        "org": "Claude Academy"
+      },
+      "claudeTag": {
+        "title": "Introducción a Claude Tag",
+        "org": "Claude Academy"
+      },
+      "claude101": {
+        "title": "Claude 101",
+        "org": "Claude Academy"
+      },
+      "efset": {
+        "title": "Inglés C2 Proficient",
+        "org": "EF SET"
       },
       "epn": {
-        "title": "Premio a la Excelencia Académica de Media Carrera",
+        "title": "Examen de Media Carrera",
         "org": "Escuela Politécnica Nacional"
       },
       "epnFinal": {
-        "title": "Premio a la Excelencia Académica de Fin de Carrera",
+        "title": "Examen de Fin de Carrera",
         "org": "Escuela Politécnica Nacional"
+      },
+      "scrum": {
+        "title": "SCRUM Foundation",
+        "org": "CertiProf - SFPC™"
       },
       "cisco": {
         "title": "Fundamentos de Redes",
         "org": "Cisco Networking Academy"
-      },
-      "digital": {
-        "title": "Transformación Digital",
-        "org": "Instituto Europeo de Posgrado"
-      },
-      "scrum": {
-        "title": "SCRUM Foundation",
-        "org": "Certiprof - SFPC™"
       },
       "ieeextreme": {
         "title": "Embajador IEEEXtreme",

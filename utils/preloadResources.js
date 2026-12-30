@@ -21,10 +21,9 @@ const POSTERS = [
 ];
 
 const CERTIFICATES = [
-  '/media/certificates/epn-award-800w.avif',
-  '/media/certificates/cisco-networking-800w.avif',
-  '/media/certificates/digital-transformation-800w.avif',
-  '/media/certificates/scrum-foundation-800w.avif',
+  '/media/certificates/claude-code-in-action-800w.avif',
+  '/media/certificates/claude-model-context-protocol-800w.avif',
+  '/media/certificates/claude-agent-skills-800w.avif',
 ];
 
 const prefetchImage = (href) => {
