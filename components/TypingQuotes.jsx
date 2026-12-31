@@ -65,7 +65,7 @@ const TypingQuotes = memo(() => {
       <div className="relative bg-white/80 dark:bg-[var(--bg-elevated-30)] border border-slate-200 dark:border-slate-700/50 rounded-xl p-4 min-h-[80px] flex items-center transition-all duration-300">
         {/* Code icon */}
         <div className="absolute -top-3 -left-3 w-8 h-8 bg-[var(--btn-primary)] rounded-full flex items-center justify-center shadow-card">
-          <Code2 className="w-4 h-4 text-white" />
+          <Code2 className="w-4 h-4 text-[var(--btn-on-primary)]" />
         </div>
         
         {/* Quote text with typewriter effect */}

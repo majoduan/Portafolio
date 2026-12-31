@@ -106,10 +106,10 @@ const ContactForm = memo(() => {
           placeholder={t('contact.form.name.placeholder')}
           aria-invalid={errors.name ? 'true' : 'false'}
           aria-describedby={errors.name ? 'name-error' : undefined}
-          className={`w-full px-4 py-3 bg-white dark:bg-[var(--bg-elevated-50)] border rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-inset transition-all duration-300 ${
+          className={`w-full px-4 py-3 bg-white dark:bg-[var(--bg-elevated-50)] border rounded-xl text-strong placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-inset transition-all duration-300 ${
             errors.name
               ? 'border-red-500 focus:ring-red-500'
-              : 'border-slate-300 dark:border-slate-700 focus:ring-black dark:focus:ring-white focus:border-black dark:focus:border-white'
+              : 'border-slate-300 dark:border-slate-700 focus:ring-black dark:focus:ring-white focus:border-strong'
           }`}
         />
         {errors.name && (
@@ -132,10 +132,10 @@ const ContactForm = memo(() => {
           placeholder={t('contact.form.subject.placeholder')}
           aria-invalid={errors.subject ? 'true' : 'false'}
           aria-describedby={errors.subject ? 'subject-error' : undefined}
-          className={`w-full px-4 py-3 bg-white dark:bg-[var(--bg-elevated-50)] border rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-inset transition-all duration-300 ${
+          className={`w-full px-4 py-3 bg-white dark:bg-[var(--bg-elevated-50)] border rounded-xl text-strong placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-inset transition-all duration-300 ${
             errors.subject
               ? 'border-red-500 focus:ring-red-500'
-              : 'border-slate-300 dark:border-slate-700 focus:ring-black dark:focus:ring-white focus:border-black dark:focus:border-white'
+              : 'border-slate-300 dark:border-slate-700 focus:ring-black dark:focus:ring-white focus:border-strong'
           }`}
         />
         {errors.subject && (
@@ -157,10 +157,10 @@ const ContactForm = memo(() => {
           placeholder={t('contact.form.message.placeholder')}
           aria-invalid={errors.message ? 'true' : 'false'}
           aria-describedby={errors.message ? 'message-error' : undefined}
-          className={`w-full h-32 md:h-40 lg:h-44 px-4 py-3 bg-white dark:bg-[var(--bg-elevated-50)] border rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-inset transition-all duration-300 resize-none ${
+          className={`w-full h-32 md:h-40 lg:h-44 px-4 py-3 bg-white dark:bg-[var(--bg-elevated-50)] border rounded-xl text-strong placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-inset transition-all duration-300 resize-none ${
             errors.message
               ? 'border-red-500 focus:ring-red-500'
-              : 'border-slate-300 dark:border-slate-700 focus:ring-black dark:focus:ring-white focus:border-black dark:focus:border-white'
+              : 'border-slate-300 dark:border-slate-700 focus:ring-black dark:focus:ring-white focus:border-strong'
           }`}
         />
         {errors.message && (
@@ -182,7 +182,7 @@ const ContactForm = memo(() => {
       >
         <span className="swap-btn-bg" />
         <span className="swap-btn-icon">
-          <Send className="w-5 h-5 text-white" />
+          <Send className="w-5 h-5" />
         </span>
         <span className="swap-btn-text">
           {t('contact.form.submit')}

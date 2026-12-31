@@ -125,7 +125,7 @@ const ProjectCard = React.memo(({ project, onProjectClick }) => {
               <div key={link.type} className="group/btn relative">
                 <button
                   onClick={(e) => handleLinkClick(e, link)}
-                  className="w-10 h-10 rounded-full bg-[var(--btn-primary)] flex items-center justify-center text-white hover:scale-110 hover:shadow-lg transition-all duration-300 shadow-card"
+                  className="w-10 h-10 rounded-full bg-[#e5e5e5] flex items-center justify-center text-[#171717] hover:scale-110 hover:shadow-lg transition-all duration-300 shadow-card"
                   aria-label={label}
                 >
                   {icon}
@@ -193,7 +193,7 @@ const ProjectsSection = React.memo(() => {
     <>
       <section ref={projectsSectionRef} id="projects" className="section-gap relative z-10 bg-transparent">
         <div className="container-page section-title-mb">
-          <h2 className="title-glow text-h2 font-bold text-center pb-2 text-black dark:text-white">
+          <h2 className="title-glow text-h2 font-bold text-center pb-2 text-strong">
             {t('projects.title')}
           </h2>
         </div>
@@ -233,7 +233,7 @@ const ProjectsSection = React.memo(() => {
             >
               <span className="swap-btn-bg" />
               <span className="swap-btn-icon">
-                <ArrowRight className="w-5 h-5 text-white" />
+                <ArrowRight className="w-5 h-5" />
               </span>
               <span className="swap-btn-text">
                 {t('projects.seeAll')}
@@ -258,7 +258,7 @@ const ProjectsSection = React.memo(() => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="sticky top-0 z-20 bg-white/95 dark:bg-[var(--bg-primary-95)] backdrop-blur-lg border-b border-transparent px-6 py-4 flex justify-between items-center">
-              <h3 className="text-xl md:text-2xl font-bold text-black dark:text-white truncate pr-4">
+              <h3 className="text-xl md:text-2xl font-bold text-strong truncate pr-4">
                 {selectedProject.title}
               </h3>
               <button
@@ -306,7 +306,7 @@ const ProjectsSection = React.memo(() => {
                 {selectedProject.summary && (
                   <>
                     <div className="mb-4">
-                      <h4 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">
+                      <h4 className="text-lg font-semibold text-strong mb-3">
                         {t('projects.modalTitle')}
                       </h4>
                       <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed text-pretty hyphens-auto max-w-prose">
@@ -319,7 +319,7 @@ const ProjectsSection = React.memo(() => {
 
                 {/* Project Links */}
                 <div className="mb-4 pb-2">
-                  <h4 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">
+                  <h4 className="text-lg font-semibold text-strong mb-3">
                     {t('projects.projectLinks')}
                   </h4>
                   <div className="flex flex-wrap items-center gap-3 pb-1">
@@ -331,11 +331,11 @@ const ProjectsSection = React.memo(() => {
                         const isFrontend = urls.length > 1 && i === 0;
                         const isBackend = urls.length > 1 && i === 1;
                         const icon =
-                          isDemo ? <ExternalLink className="w-5 h-5 text-white" /> :
-                          isWebsite ? <Globe className="w-5 h-5 text-white" /> :
-                          isFrontend ? <Monitor className="w-5 h-5 text-white" /> :
-                          isBackend ? <Server className="w-5 h-5 text-white" /> :
-                          <Github className="w-5 h-5 text-white" />;
+                          isDemo ? <ExternalLink className="w-5 h-5" /> :
+                          isWebsite ? <Globe className="w-5 h-5" /> :
+                          isFrontend ? <Monitor className="w-5 h-5" /> :
+                          isBackend ? <Server className="w-5 h-5" /> :
+                          <Github className="w-5 h-5" />;
                         const label =
                           isDemo ? t('projects.linkLabels.demo') :
                           isWebsite ? t('projects.linkLabels.website') :
@@ -387,7 +387,7 @@ const ProjectsSection = React.memo(() => {
                     >
                       <span className="swap-btn-bg" />
                       <span className="swap-btn-icon">
-                        <FileText className="w-5 h-5 text-white" />
+                        <FileText className="w-5 h-5" />
                       </span>
                       <span className="swap-btn-text">
                         {t('projects.diveDeeper')}

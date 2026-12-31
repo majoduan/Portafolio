@@ -176,7 +176,7 @@ const TechnologiesSection = React.memo(() => {
   return (
     <section id="technologies" className="pt-[var(--hero-gap)] pb-[var(--section-pad)] relative z-10 bg-transparent">
       <div className="container-page">
-        <h2 className="title-glow text-h2 font-bold text-center section-title-mb pb-2 text-black dark:text-white">
+        <h2 className="title-glow text-h2 font-bold text-center section-title-mb pb-2 text-strong">
           {t('technologies.title')}
         </h2>
         {/* Tab Navigation Bar */}
@@ -188,7 +188,7 @@ const TechnologiesSection = React.memo(() => {
                 onClick={() => handleManualTabChange(index)}
                 className={`px-2 md:px-6 lg:px-8 py-3 md:py-4 relative transition-all duration-300 text-xs md:text-sm lg:text-base max-[374px]:max-w-[72px] max-[374px]:truncate ${
                   displayTab === index
-                    ? 'text-black dark:text-white font-bold'
+                    ? 'text-strong font-bold'
                     : 'text-gray-400 dark:text-gray-400 font-medium group'
                 }`}
               >
@@ -196,7 +196,7 @@ const TechnologiesSection = React.memo(() => {
                 <span className="inline md:hidden">{category.shortTitle}</span>
                 <div
                   className={`absolute bottom-0 left-0 right-0 h-0.5 transition-all duration-1000 ${
-                    displayTab === index ? 'bg-black dark:bg-white opacity-100 scale-x-100' : 'bg-gray-400 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100'
+                    displayTab === index ? 'bg-strong opacity-100 scale-x-100' : 'bg-gray-400 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100'
                   }`}
                 />
               </button>
@@ -205,7 +205,7 @@ const TechnologiesSection = React.memo(() => {
           {/* Pause/Play button */}
           <button
             onClick={() => setIsManuallyPaused((prev) => !prev)}
-            className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 max-[424px]:w-7 max-[424px]:h-7 rounded-full border border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-400 hover:text-black dark:hover:text-white hover:border-black dark:hover:border-white transition-all duration-300"
+            className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 max-[424px]:w-7 max-[424px]:h-7 rounded-full border border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-400 hover:text-strong hover:border-strong transition-all duration-300"
             aria-label={isManuallyPaused || isTechCardHovered ? 'Play carousel' : 'Pause carousel'}
           >
             {isManuallyPaused || isTechCardHovered

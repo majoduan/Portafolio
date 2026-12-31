@@ -41,7 +41,7 @@ const NavigationBar = React.memo(() => {
                   aria-current={pathname === href ? 'page' : undefined}
                   className={`text-lg transition-all duration-300 relative group ${
                     pathname === href
-                      ? 'text-black dark:text-white font-bold'
+                      ? 'text-strong font-bold'
                       : 'text-gray-400 dark:text-gray-400 font-medium'
                   }`}
                 >
@@ -85,7 +85,7 @@ const NavigationBar = React.memo(() => {
               aria-current={pathname === href ? 'page' : undefined}
               className={`flex flex-col items-center justify-center px-2 rounded-lg transition-all duration-300 min-h-[44px] min-w-[44px] flex-1 max-w-[80px] ${
                 pathname === href
-                  ? 'text-black dark:text-white font-bold bg-gray-100 dark:bg-white/10'
+                  ? 'text-strong font-bold bg-gray-100 dark:bg-white/10'
                   : 'text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5'
               }`}
               aria-label={t(`nav.${id}`)}

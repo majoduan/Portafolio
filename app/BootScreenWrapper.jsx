@@ -67,7 +67,7 @@ export default function BootScreenWrapper({ children, footer }) {
       {booting && <BootOverlay fading={fading} />}
       <div
         ref={shellRef}
-        className={`min-h-screen bg-[var(--bg-primary)] text-slate-900 dark:text-white relative overflow-x-hidden${justBooted ? ' portfolio-fade-in' : ''}`}
+        className={`min-h-screen bg-[var(--bg-primary)] text-strong relative overflow-x-hidden${justBooted ? ' portfolio-fade-in' : ''}`}
         aria-busy={booting ? 'true' : undefined}
       >
         {revealed && <ParticleCanvas />}

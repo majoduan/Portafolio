@@ -9,6 +9,12 @@
   box-shadow: 0 4px 4px rgb(0 0 0 / 0.25);
 }
 
+/* Color de títulos y texto destacado: un solo valor por modo (--text-primary),
+   en vez de repetir negro y blanco puros en cada componente. */
+@utility text-strong { color: var(--text-primary); }
+@utility border-strong { border-color: var(--text-primary); }
+@utility bg-strong { background-color: var(--text-primary); }
+
 /* ── Utilidades de espaciado ────────────────────────────────────────
    Centralizan los patrones repetidos (max-w-7xl mx-auto px-4, py-20 md:py-24,
    etc.) en clases con comportamiento responsivo fluido (clamp), eliminando
@@ -138,7 +144,9 @@ html {
   --bg-secondary: #1f1f1f;
   --bg-elevated: #272727;
   --bg-primary-rgb: 23, 23, 23;
-  --text-primary: #ffffff;
+  /* Títulos y texto destacado: blanco roto en oscuro, casi negro en claro.
+     Los usan las utilidades text-strong, border-strong y bg-strong. */
+  --text-primary: #ededed;
   --text-secondary: #e2e8f0;
   --text-tertiary: #cbd5e1;
   --border-color: #333333;
@@ -146,8 +154,11 @@ html {
   --card-bg: rgba(31, 31, 31, 0.5);
   --quote-text-color: #cbd5e1;
 
-  /* Color primario de botones/CTAs — dark: slate, light: rojo */
-  --btn-primary: #253247;
+  /* Color primario de botones/CTAs: blanco roto en oscuro, casi negro en claro.
+     Ni #fff ni #000 puros: así cansan menos la vista y los dos modos quedan con
+     el mismo contraste. --btn-on-primary es lo que va encima (icono y texto). */
+  --btn-primary: #e5e5e5;
+  --btn-on-primary: #171717;
 
   /* Alpha variants — derivadas de la paleta */
   --bg-secondary-50: rgba(31, 31, 31, 0.5);
@@ -158,35 +169,35 @@ html {
 
   /* Colores de acento — FUENTE DE VERDAD para gradientes y acentos
      Cambiar estos valores actualiza todo el esquema de color accent del dark mode.
-     Dark: azul→púrpura | Light: rojo→naranja */
-  --accent-from: #60a5fa;          /* Gradient start — blue-400 */
-  --accent-to: #c084fc;            /* Gradient end — purple-400 */
-  --accent-via: #c084fc;           /* 3-color middle — purple-400 */
-  --accent-to-alt: #f472b6;        /* 3-color end — pink-400 */
-  --accent-solid: #60a5fa;         /* Solid accent text — blue-400 */
-  --accent-solid-alt: #c084fc;     /* Alt solid (purple side) — purple-400 */
+     Neutros en los dos modos, a juego con --btn-primary. */
+  --accent-from: #e5e5e5;
+  --accent-to: #a3a3a3;
+  --accent-via: #a3a3a3;
+  --accent-to-alt: #737373;
+  --accent-solid: #d4d4d4;
+  --accent-solid-alt: #a3a3a3;
 
   /* Stronger variants for buttons/CTAs */
-  --accent-from-strong: #3b82f6;   /* blue-500 */
-  --accent-to-strong: #a855f7;     /* purple-500 */
-  --accent-from-hover: #2563eb;    /* blue-600 — hover state */
-  --accent-to-hover: #9333ea;      /* purple-600 — hover state */
+  --accent-from-strong: #e5e5e5;
+  --accent-to-strong: #d4d4d4;
+  --accent-from-hover: #d4d4d4;
+  --accent-to-hover: #bfbfbf;
 
   /* Accent with opacity for borders, shadows, glows */
-  --accent-glow: rgba(59, 130, 246, 0.5);
-  --accent-glow-strong: rgba(59, 130, 246, 0.3);
-  --accent-border: rgba(59, 130, 246, 0.5);
-  --accent-border-hover: rgba(59, 130, 246, 0.7);
-  --accent-border-subtle: rgba(59, 130, 246, 0.3);
-  --accent-bg-subtle: rgba(59, 130, 246, 0.1);
-  --accent-bg-muted: rgba(30, 58, 138, 0.3);
-  --tag-glow-color: rgba(30, 58, 138, 0.85);
+  --accent-glow: rgba(229, 229, 229, 0.5);
+  --accent-glow-strong: rgba(229, 229, 229, 0.12);
+  --accent-border: rgba(229, 229, 229, 0.5);
+  --accent-border-hover: rgba(229, 229, 229, 0.7);
+  --accent-border-subtle: rgba(229, 229, 229, 0.3);
+  --accent-bg-subtle: rgba(229, 229, 229, 0.1);
+  --accent-bg-muted: rgba(229, 229, 229, 0.3);
+  --tag-glow-color: rgba(229, 229, 229, 0.22);
 
   /* Legacy — used by scrollbar, kept for compatibility */
-  --accent-blue-alpha-10: rgba(99, 102, 241, 0.1);
-  --accent-blue-alpha-30: rgba(99, 102, 241, 0.3);
-  --accent-blue-alpha-50: rgba(99, 102, 241, 0.5);
-  --accent-blue-alpha-70: rgba(99, 102, 241, 0.7);
+  --accent-blue-alpha-10: rgba(163, 163, 163, 0.1);
+  --accent-blue-alpha-30: rgba(163, 163, 163, 0.3);
+  --accent-blue-alpha-50: rgba(163, 163, 163, 0.5);
+  --accent-blue-alpha-70: rgba(163, 163, 163, 0.7);
 
   /* Galaxy fallback (Spline) — modo oscuro: tonos luminosos que brillan sobre
      el fondo #171717. Núcleo blanco-dorado, brazos violeta/teal, estrellas
@@ -204,8 +215,9 @@ html:not(.dark) {
   --bg-secondary: #ffffff;
   --bg-elevated: #ffffff;
   --bg-primary-rgb: 248, 250, 252;
-  --btn-primary: #DC0500;
-  --text-primary: #0f172a;
+  --btn-primary: #262626;
+  --btn-on-primary: #f8fafc;
+  --text-primary: #171717;
   --text-secondary: #334155;
   --text-tertiary: #64748b;
   --border-color: #e2e8f0;
@@ -220,27 +232,27 @@ html:not(.dark) {
   --bg-elevated-30: rgba(255, 255, 255, 0.3);
   --bg-elevated-70: rgba(255, 255, 255, 0.7);
 
-  /* Accent colors — light mode: rojo→naranja */
-  --accent-from: #ef4444;          /* red-500 */
-  --accent-to: #f97316;            /* orange-500 */
-  --accent-via: #f97316;           /* orange-500 */
-  --accent-to-alt: #eab308;        /* yellow-500 */
-  --accent-solid: #dc2626;         /* red-600 */
-  --accent-solid-alt: #ea580c;     /* orange-600 */
+  /* Accent colors — light mode: grises oscuros */
+  --accent-from: #262626;
+  --accent-to: #525252;
+  --accent-via: #525252;
+  --accent-to-alt: #737373;
+  --accent-solid: #404040;
+  --accent-solid-alt: #525252;
 
-  --accent-from-strong: #ef4444;   /* red-500 */
-  --accent-to-strong: #f97316;     /* orange-500 */
-  --accent-from-hover: #dc2626;    /* red-600 */
-  --accent-to-hover: #ea580c;      /* orange-600 */
+  --accent-from-strong: #262626;
+  --accent-to-strong: #404040;
+  --accent-from-hover: #404040;
+  --accent-to-hover: #525252;
 
-  --accent-glow: rgba(239, 68, 68, 0.5);
-  --accent-glow-strong: rgba(239, 68, 68, 0.3);
-  --accent-border: rgba(239, 68, 68, 0.5);
-  --accent-border-hover: rgba(239, 68, 68, 0.7);
-  --accent-border-subtle: rgba(239, 68, 68, 0.3);
-  --accent-bg-subtle: rgba(239, 68, 68, 0.1);
-  --accent-bg-muted: rgba(239, 68, 68, 0.3);
-  --tag-glow-color: rgba(220, 5, 0, 0.35);
+  --accent-glow: rgba(38, 38, 38, 0.5);
+  --accent-glow-strong: rgba(38, 38, 38, 0.18);
+  --accent-border: rgba(38, 38, 38, 0.5);
+  --accent-border-hover: rgba(38, 38, 38, 0.7);
+  --accent-border-subtle: rgba(38, 38, 38, 0.3);
+  --accent-bg-subtle: rgba(38, 38, 38, 0.1);
+  --accent-bg-muted: rgba(38, 38, 38, 0.3);
+  --tag-glow-color: rgba(38, 38, 38, 0.22);
 
   /* Galaxy fallback (Spline) — modo claro: el fondo #f8fafc es casi blanco, así
      que los tonos luminosos desaparecerían. Teoría de color → usamos hues más
@@ -629,6 +641,42 @@ html[lang="es"] .hero-title {
   will-change: transform;
 }
 
+/* Cifras tipo candado (components/LockNumber.jsx): cada rodela es una ventana
+   de una línea sobre una tira de números; el difuminado simula la curva. */
+.lock-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.3;
+}
+.lock-wheel {
+  display: block;
+  width: 0.64em;
+  height: 1.3em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+.lock-strip {
+  display: block;
+  white-space: pre;
+  text-align: center;
+}
+
+/* Entrada de las estadísticas del hero: aparecen a la vez que empiezan a girar */
+.stat-enter {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease-out, transform 0.5s ease-out;
+}
+.stat-enter--in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-enter { transform: none; transition: none; }
+}
+
 /* Swap Button - icon/text swap on hover
    Uses --swap-dir (1 or -1) to control animation direction.
    Normal: icon left→right, bg from left, text shifts left.
@@ -692,6 +740,7 @@ html[lang="es"] .hero-title {
   align-items: center;
   justify-content: center;
   background: var(--btn-primary);
+  color: var(--btn-on-primary);
   border-radius: 9999px;
   flex-shrink: 0;
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
@@ -714,17 +763,14 @@ html[lang="es"] .hero-title {
   padding: 0.75rem 1.25rem;
   font-size: 1rem;
   font-weight: 600;
-  color: black;
+  color: var(--text-primary);
   white-space: nowrap;
   transition: transform 0.5s ease-out, color 0.3s;
 }
 
-.dark .swap-btn-text {
-  color: white;
-}
-
-.swap-btn:hover .swap-btn-text {
-  color: white;
+.swap-btn:hover .swap-btn-text,
+.dark .swap-btn:hover .swap-btn-text {
+  color: var(--btn-on-primary);
   transform: translateX(calc((var(--swap-icon-size) - var(--swap-text-pull)) * var(--swap-dir) * -1));
 }
 
@@ -1576,7 +1622,7 @@ section.integrations-marquee { contain-intrinsic-size: auto 220px; }
 }
 
 .dark :where(a, button, [role="button"], summary, [tabindex]):focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--text-primary);
 }
 
 /* swap-btn excepcion: usa box-shadow para no romper su clip-path overflow */

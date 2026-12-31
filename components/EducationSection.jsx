@@ -42,7 +42,7 @@ function EducationCard({ item, index, t }) {
           <Image src={item.logos[0]} alt="" width={80} height={80} unoptimized className="w-full h-full object-contain" />
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="text-xl md:text-2xl font-bold text-black dark:text-white leading-tight">
+          <h3 className="text-xl md:text-2xl font-bold text-strong leading-tight">
             {degree}
           </h3>
           <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 mt-1">
@@ -101,7 +101,7 @@ export default function EducationSection({ items, t }) {
   return (
     <section className="section-gap relative z-10 bg-transparent">
       <div className="container-narrow">
-        <h2 className="title-glow text-h2 font-bold text-center section-title-mb pb-2 text-black dark:text-white">
+        <h2 className="title-glow text-h2 font-bold text-center section-title-mb pb-2 text-strong">
           {t('about.education.title')}
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">

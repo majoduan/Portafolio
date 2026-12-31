@@ -94,12 +94,12 @@ const CertificatesSection = React.memo(() => {
       {/* Title with the pause button on the right (absolute). The side padding
           below md reserves its space, so the title wraps before touching it */}
       <div className="container-page section-title-mb relative">
-        <h2 className="title-glow text-h2 font-bold text-center pb-2 max-md:px-11 text-black dark:text-white">
+        <h2 className="title-glow text-h2 font-bold text-center pb-2 max-md:px-11 text-strong">
           {t('certificates.title')}
         </h2>
         <button
           onClick={() => setIsManuallyPaused((prev) => !prev)}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 max-[424px]:w-8 max-[424px]:h-8 rounded-full border border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-400 hover:text-black dark:hover:text-white hover:border-black dark:hover:border-white transition-all duration-300"
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 max-[424px]:w-8 max-[424px]:h-8 rounded-full border border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-400 hover:text-strong hover:border-strong transition-all duration-300"
           aria-label={isManuallyPaused || isCertificateCarouselPaused ? 'Play carousel' : 'Pause carousel'}
         >
           {isManuallyPaused || isCertificateCarouselPaused

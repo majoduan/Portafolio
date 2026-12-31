@@ -36,7 +36,7 @@ export default function AboutPage() {
       <section className="min-h-[calc(100vh-var(--page-pt))] max-md:min-h-[calc(100vh-var(--page-pt)-3.5rem)] flex items-center py-[var(--hero-gap-sm)] relative z-10 bg-transparent">
         <AboutGlobe />
         <div className="container-prose text-center relative z-10">
-          <p className="text-xl md:text-2xl lg:text-3xl text-black dark:text-slate-100 mb-2 font-medium transition-colors duration-300">
+          <p className="text-xl md:text-2xl lg:text-3xl text-strong mb-2 font-medium transition-colors duration-300">
             {t('hero.name')}
           </p>
           <RotatingTitle titles={t('hero.titles')} />

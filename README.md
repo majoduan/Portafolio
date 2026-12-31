@@ -161,7 +161,7 @@ mateo-portfolio/
 │   ├── sections/                # HeroSection, TechnologiesSection, etc.
 │   └── icons/tech/              # 40+ iconos SVG personalizados
 ├── contexts/AppContext.jsx      # Context API (theme + i18n)
-├── hooks/                       # useScrollPaint, useReversibleInView, useCountUp
+├── hooks/                       # useScrollPaint, useReversibleInView
 ├── data/projects.js, technologies.js
 ├── locales/{en,es}.json         # Traducciones
 ├── utils/                       # adaptiveVideo, telemetry, preload helpers

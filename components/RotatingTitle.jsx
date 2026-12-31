@@ -70,7 +70,7 @@ const renderLines = (text) => {
   ));
 };
 
-const TITLE_CLASS = 'hero-title text-display text-black dark:text-white mb-8';
+const TITLE_CLASS = 'hero-title text-display text-strong mb-8';
 
 /**
  * Título rotativo del hero de /about. Cada cambio:

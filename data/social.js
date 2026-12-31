@@ -11,6 +11,8 @@ export const SOCIAL = {
 };
 
 export const CV = {
-  href: '/docs/Mateo_Duenas_CV.pdf',
+  // ?v= cambia con cada CV nuevo: el PDF se guarda 30 días en caché y sin esto
+  // quien ya lo abrió seguiría viendo el anterior.
+  href: '/docs/Mateo_Duenas_CV.pdf?v=2026-12-30',
   downloadName: 'Mateo_Dueñas_CV.pdf',
 };

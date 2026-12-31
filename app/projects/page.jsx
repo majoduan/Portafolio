@@ -29,11 +29,11 @@ const ProjectLinks = React.memo(({ links, t, isEven }) => {
         const isFrontend = urls.length > 1 && i === 0;
         const isBackend = urls.length > 1 && i === 1;
         const icon =
-          isDemo ? <ExternalLink className="w-5 h-5 text-white" /> :
-          isWebsite ? <Globe className="w-5 h-5 text-white" /> :
-          isFrontend ? <Monitor className="w-5 h-5 text-white" /> :
-          isBackend ? <Server className="w-5 h-5 text-white" /> :
-          <Github className="w-5 h-5 text-white" />;
+          isDemo ? <ExternalLink className="w-5 h-5" /> :
+          isWebsite ? <Globe className="w-5 h-5" /> :
+          isFrontend ? <Monitor className="w-5 h-5" /> :
+          isBackend ? <Server className="w-5 h-5" /> :
+          <Github className="w-5 h-5" />;
         const fullLabel =
           isDemo ? t('projects.linkLabels.demo') :
           isWebsite ? t('projects.linkLabels.website') :
@@ -161,7 +161,7 @@ const ProjectTech = React.memo(({ techDescriptions, t, isEven }) => {
               const IconComp = tech.icon;
               return (
                 <div key={name} className="group relative">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-lg border border-black dark:border-white text-black dark:text-white transition-transform duration-300 group-hover:scale-110">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-lg border border-strong text-strong transition-transform duration-300 group-hover:scale-110">
                     <IconComp className={`w-4 h-4 md:w-5 md:h-5 shrink-0 ${tech.iconClass || ''}`} />
                     <span className="text-xs md:text-sm font-medium whitespace-nowrap">{name}</span>
                   </div>
@@ -170,7 +170,7 @@ const ProjectTech = React.memo(({ techDescriptions, t, isEven }) => {
             }
             return (
               <div key={name} className="group relative">
-                <div className="inline-flex items-center px-3 py-1.5 md:px-4 md:py-2 rounded-lg border border-black dark:border-white text-black dark:text-white transition-transform duration-300 group-hover:scale-110">
+                <div className="inline-flex items-center px-3 py-1.5 md:px-4 md:py-2 rounded-lg border border-strong text-strong transition-transform duration-300 group-hover:scale-110">
                   <span className="text-xs md:text-sm font-medium whitespace-nowrap">{name}</span>
                 </div>
               </div>
@@ -197,7 +197,7 @@ const ProjectRow = React.memo(({ project, index, t }) => {
         {/* Media side — 50% on desktop */}
         <div className="w-full lg:w-1/2 flex flex-col flex-shrink-0">
           {/* Title — above video on mobile/tablet, hidden on desktop */}
-          <h2 className="text-2xl md:text-3xl font-bold text-black dark:text-white px-4 pt-6 pb-4 text-center lg:hidden">
+          <h2 className="text-2xl md:text-3xl font-bold text-strong px-4 pt-6 pb-4 text-center lg:hidden">
             {project.title}
           </h2>
 
@@ -227,7 +227,7 @@ const ProjectRow = React.memo(({ project, index, t }) => {
         {/* Info side — 50% on desktop */}
         <div className="w-full lg:w-1/2 flex flex-col p-[var(--space-lg)] lg:px-[var(--space-xl)] lg:pt-0 lg:pb-[var(--space-xl)] xl:px-[var(--space-2xl)] xl:pt-0 xl:pb-[var(--space-2xl)]">
           {/* Title — desktop only (mobile/tablet shows it above the video) */}
-          <h2 className="hidden lg:block text-2xl md:text-3xl font-bold text-black dark:text-white mb-5 leading-tight">
+          <h2 className="hidden lg:block text-2xl md:text-3xl font-bold text-strong mb-5 leading-tight">
             {project.title}
           </h2>
 
@@ -241,13 +241,13 @@ const ProjectRow = React.memo(({ project, index, t }) => {
 
           {/* Key Features */}
           <div className="mb-6">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">
+            <h3 className="text-lg font-semibold text-strong mb-3">
               {t('projects.keyFeatures')}
             </h3>
             <ul className="space-y-1.5">
               {Object.entries(project.keyFeatures).map(([name, desc]) => (
                 <li key={name} className="text-sm md:text-base text-slate-600 dark:text-slate-400">
-                  <span className="font-medium text-slate-900 dark:text-white">{name}</span>
+                  <span className="font-medium text-strong">{name}</span>
                   <span className="text-slate-400 dark:text-slate-500">: </span>
                   {desc}
                 </li>
@@ -259,7 +259,7 @@ const ProjectRow = React.memo(({ project, index, t }) => {
 
           {/* Technical Implementation */}
           <div>
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">
+            <h3 className="text-lg font-semibold text-strong mb-3">
               {t('projects.techImpl')}
             </h3>
             <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed text-pretty hyphens-auto max-w-prose">
@@ -296,7 +296,7 @@ export default function ProjectsPage() {
         {/* Page header — opener: gap superior reducido (tight), el page-top da el offset del nav */}
         <div className="section-gap-tight relative z-10">
           <div className="container-page">
-            <h1 className="title-glow text-h2 font-bold text-center section-title-mb pb-2 text-black dark:text-white">
+            <h1 className="title-glow text-h2 font-bold text-center section-title-mb pb-2 text-strong">
               {t('projects.pageTitle')}
             </h1>
           </div>

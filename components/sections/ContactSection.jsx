@@ -16,7 +16,7 @@ const ContactSection = React.memo(() => {
         <div className="container-page">
           {/* Section Title */}
           <div className="text-center section-title-mb">
-            <h2 className="title-glow text-h2 font-bold mb-4 text-black dark:text-white">
+            <h2 className="title-glow text-h2 font-bold mb-4 text-strong">
               {t('contact.title')}
             </h2>
             <p className="text-slate-600 dark:text-slate-300 text-base md:text-lg lg:text-xl max-w-2xl mx-auto px-4">
@@ -29,7 +29,7 @@ const ContactSection = React.memo(() => {
             {/* Left Column - Profile Image & Info */}
             <div className="contact-left-column">
               {/* Profile Image Card */}
-              <div className="bg-white dark:bg-[var(--bg-secondary)] rounded-2xl md:rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700/50 hover:border-black dark:hover:border-white transition-all duration-500 shadow-lg dark:shadow-2xl group h-full flex flex-col">
+              <div className="bg-white dark:bg-[var(--bg-secondary)] rounded-2xl md:rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700/50 hover:border-strong transition-all duration-500 shadow-lg dark:shadow-2xl group h-full flex flex-col">
                 {/* Image Container with Gradient Overlay */}
                 <div className="relative h-64 sm:h-80 md:h-96 lg:h-[25rem] overflow-hidden bg-slate-100 dark:bg-slate-900">
                   {/* Profile Image — srcset AVIF manual, next/image unoptimized perderia srcset */}
@@ -60,7 +60,7 @@ const ContactSection = React.memo(() => {
 
                 {/* Info Section */}
                 <div className="p-[var(--space-md)] md:p-[var(--space-lg)] flex-1 flex flex-col">
-                  <h3 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4 text-black dark:text-white">
+                  <h3 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4 text-strong">
                     {t('contact.profile.name')}
                   </h3>
                   <p className="text-slate-600 dark:text-slate-300 mb-4 md:mb-6 text-base md:text-lg leading-relaxed flex-1">
@@ -71,14 +71,14 @@ const ContactSection = React.memo(() => {
                   <div className="space-y-3 md:space-y-4">
                     <a
                       href={`mailto:${SOCIAL.email}`}
-                      className="flex items-center gap-4 p-4 bg-slate-50 dark:bg-[var(--bg-elevated-50)] hover:bg-slate-100 dark:hover:bg-[var(--bg-elevated)] rounded-xl transition-all duration-300 group/link border border-slate-200 dark:border-slate-700/50 hover:border-black dark:hover:border-white"
+                      className="flex items-center gap-4 p-4 bg-slate-50 dark:bg-[var(--bg-elevated-50)] hover:bg-slate-100 dark:hover:bg-[var(--bg-elevated)] rounded-xl transition-all duration-300 group/link border border-slate-200 dark:border-slate-700/50 hover:border-strong"
                     >
-                      <div className="w-12 h-12 rounded-full border-2 border-black dark:border-white flex items-center justify-center group-hover/link:scale-110 transition-all duration-300 group-hover/link:bg-black dark:group-hover/link:bg-white">
-                        <Mail className="w-6 h-6 text-black dark:text-white group-hover/link:text-white dark:group-hover/link:text-black" />
+                      <div className="w-12 h-12 rounded-full border-2 border-strong flex items-center justify-center group-hover/link:scale-110 transition-all duration-300 group-hover/link:bg-strong">
+                        <Mail className="w-6 h-6 text-strong group-hover/link:text-[var(--bg-primary)]" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm text-slate-600 dark:text-slate-400">{t('contact.profile.emailLabel')}</p>
-                        <p className="text-slate-900 dark:text-white font-medium truncate">{SOCIAL.email}</p>
+                        <p className="text-strong font-medium truncate">{SOCIAL.email}</p>
                       </div>
                     </a>
 
@@ -86,14 +86,14 @@ const ContactSection = React.memo(() => {
                       href={SOCIAL.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 p-4 bg-slate-50 dark:bg-[var(--bg-elevated-50)] hover:bg-slate-100 dark:hover:bg-[var(--bg-elevated)] rounded-xl transition-all duration-300 group/link border border-slate-200 dark:border-slate-700/50 hover:border-black dark:hover:border-white"
+                      className="flex items-center gap-4 p-4 bg-slate-50 dark:bg-[var(--bg-elevated-50)] hover:bg-slate-100 dark:hover:bg-[var(--bg-elevated)] rounded-xl transition-all duration-300 group/link border border-slate-200 dark:border-slate-700/50 hover:border-strong"
                     >
-                      <div className="w-12 h-12 rounded-full border-2 border-black dark:border-white flex items-center justify-center group-hover/link:scale-110 transition-all duration-300 group-hover/link:bg-black dark:group-hover/link:bg-white">
-                        <Linkedin className="w-6 h-6 text-black dark:text-white group-hover/link:text-white dark:group-hover/link:text-black" />
+                      <div className="w-12 h-12 rounded-full border-2 border-strong flex items-center justify-center group-hover/link:scale-110 transition-all duration-300 group-hover/link:bg-strong">
+                        <Linkedin className="w-6 h-6 text-strong group-hover/link:text-[var(--bg-primary)]" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm text-slate-600 dark:text-slate-400">{t('contact.profile.linkedinLabel')}</p>
-                        <p className="text-slate-900 dark:text-white font-medium truncate">{SOCIAL.linkedinHandle}</p>
+                        <p className="text-strong font-medium truncate">{SOCIAL.linkedinHandle}</p>
                       </div>
                     </a>
 
@@ -101,14 +101,14 @@ const ContactSection = React.memo(() => {
                       href={SOCIAL.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 p-4 bg-slate-50 dark:bg-[var(--bg-elevated-50)] hover:bg-slate-100 dark:hover:bg-[var(--bg-elevated)] rounded-xl transition-all duration-300 group/link border border-slate-200 dark:border-slate-700/50 hover:border-black dark:hover:border-white"
+                      className="flex items-center gap-4 p-4 bg-slate-50 dark:bg-[var(--bg-elevated-50)] hover:bg-slate-100 dark:hover:bg-[var(--bg-elevated)] rounded-xl transition-all duration-300 group/link border border-slate-200 dark:border-slate-700/50 hover:border-strong"
                     >
-                      <div className="w-12 h-12 rounded-full border-2 border-black dark:border-white flex items-center justify-center group-hover/link:scale-110 transition-all duration-300 group-hover/link:bg-black dark:group-hover/link:bg-white">
-                        <Github className="w-6 h-6 text-black dark:text-white group-hover/link:text-white dark:group-hover/link:text-black" />
+                      <div className="w-12 h-12 rounded-full border-2 border-strong flex items-center justify-center group-hover/link:scale-110 transition-all duration-300 group-hover/link:bg-strong">
+                        <Github className="w-6 h-6 text-strong group-hover/link:text-[var(--bg-primary)]" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm text-slate-600 dark:text-slate-400">{t('contact.profile.githubLabel')}</p>
-                        <p className="text-slate-900 dark:text-white font-medium truncate">{SOCIAL.githubHandle}</p>
+                        <p className="text-strong font-medium truncate">{SOCIAL.githubHandle}</p>
                       </div>
                     </a>
                   </div>
@@ -118,8 +118,8 @@ const ContactSection = React.memo(() => {
 
             {/* Right Column - Contact Form */}
             <div className="contact-right-column">
-              <div className="bg-white dark:bg-[var(--bg-secondary)] rounded-2xl md:rounded-3xl p-[var(--space-md)] md:p-[var(--space-lg)] lg:p-[var(--space-xl)] border border-slate-200 dark:border-slate-700/50 hover:border-black dark:hover:border-white transition-all duration-500 shadow-lg dark:shadow-2xl h-full">
-                <h3 className="text-xl md:text-2xl lg:text-3xl font-bold mb-4 md:mb-6 text-black dark:text-white">
+              <div className="bg-white dark:bg-[var(--bg-secondary)] rounded-2xl md:rounded-3xl p-[var(--space-md)] md:p-[var(--space-lg)] lg:p-[var(--space-xl)] border border-slate-200 dark:border-slate-700/50 hover:border-strong transition-all duration-500 shadow-lg dark:shadow-2xl h-full">
+                <h3 className="text-xl md:text-2xl lg:text-3xl font-bold mb-4 md:mb-6 text-strong">
                   {t('contact.form.title')}
                 </h3>
                 <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base mb-6 md:mb-8">

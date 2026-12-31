@@ -16,7 +16,7 @@ const ThemeToggle = memo(() => {
     <button
       type="button"
       onClick={toggleTheme}
-      className="flex items-center justify-center w-11 h-11 text-black dark:text-white transition-colors duration-300 group/toggle"
+      className="flex items-center justify-center w-11 h-11 text-strong transition-colors duration-300 group/toggle"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
     >

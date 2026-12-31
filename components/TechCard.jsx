@@ -48,7 +48,7 @@ const TechCard = memo(({ tech, index, isMobile, animationState, onMouseEnter, on
           </div>
 
           <div className="flex-1 min-w-0">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+            <h3 className="text-sm font-bold text-strong truncate">
               {tech.name}
             </h3>
             <p className="text-xs text-slate-600 dark:text-gray-400 truncate">
@@ -63,7 +63,7 @@ const TechCard = memo(({ tech, index, isMobile, animationState, onMouseEnter, on
   // Renderizado desktop completo
   return (
     <div
-      className={`tech-card group bg-white/80 dark:bg-[var(--bg-elevated-50)] border border-slate-200 dark:border-slate-700/50 hover:border-black dark:hover:border-white transition-all duration-300 rounded-lg shadow-md dark:shadow-lg hover:shadow-xl backdrop-blur-sm hover:scale-[1.03] ${animationClass}`}
+      className={`tech-card group bg-white/80 dark:bg-[var(--bg-elevated-50)] border border-slate-200 dark:border-slate-700/50 hover:border-strong transition-all duration-300 rounded-lg shadow-md dark:shadow-lg hover:shadow-xl backdrop-blur-sm hover:scale-[1.03] ${animationClass}`}
       style={animationStyle}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
@@ -87,7 +87,7 @@ const TechCard = memo(({ tech, index, isMobile, animationState, onMouseEnter, on
             </div>
 
             <div className="min-w-0">
-              <h3 className="text-sm lg:text-lg font-bold text-slate-900 dark:text-white transition-colors truncate">
+              <h3 className="text-sm lg:text-lg font-bold text-strong transition-colors truncate">
                 {tech.name}
               </h3>
               <p className="text-xs lg:text-sm text-slate-600 dark:text-gray-400 transition-colors break-words">
@@ -99,7 +99,7 @@ const TechCard = memo(({ tech, index, isMobile, animationState, onMouseEnter, on
           {/* Right section - 35% */}
           <div className="w-[35%] flex justify-end">
             <span className={`relative inline-flex items-center justify-center px-3 lg:px-4 py-1 text-[10px] lg:text-xs font-medium rounded-full whitespace-nowrap overflow-hidden ${
-              shouldAnimate ? 'text-black dark:text-white' : ''
+              shouldAnimate ? 'text-strong' : ''
             }`}>
               {/* Animated fill background */}
               <span

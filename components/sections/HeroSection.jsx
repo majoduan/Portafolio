@@ -1,28 +1,38 @@
 'use client';
-import React, { useState, useEffect, useRef, useMemo, useCallback, useContext } from 'react';
-import { Mail, Linkedin, Github, Briefcase, CheckCircle2 } from 'lucide-react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, useContext } from 'react';
+import { Mail, Linkedin, Github, FileText, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useReversibleInView } from '../../hooks/useReversibleInView';
-import { useCountUp } from '../../hooks/useCountUp';
 import { useBootDone } from '../../hooks/useBootDone';
 import { AppContext } from '../../contexts/AppContext';
 import GalaxyFallback from '../GalaxyFallback';
 import TypefaceTitle from '../TypefaceTitle';
+import LockNumber from '../LockNumber';
 import SplineScene from './SplineScene';
 import { SOCIAL, CV } from '../../data/social';
 import { getScenePolicy } from '../../lib/scenePolicy';
 
 const TYPING_MS = 30;
 
-function StatNumber({ target, suffix, label, enabled }) {
+// Antes de pintar en el navegador; en el servidor no hay layout que medir
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+// Oculto (con su sitio reservado) hasta que termina el boot: antes las cifras se
+// veían ya en su valor final y un instante después saltaban a 0 para girar.
+function StatNumber({ value, label, enabled }) {
   const ref = useRef(null);
   const inView = useReversibleInView(ref, { threshold: 0.4, rootMargin: '0px' });
-  const value = useCountUp({ end: target, duration: 1800, enabled: inView && enabled });
+  const play = inView && enabled;
+  const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    if (play) setEntered(true);
+  }, [play]);
 
   return (
-    <div ref={ref} className="text-center">
-      <div className="text-2xl md:text-3xl font-bold text-black dark:text-white tabular-nums">
-        {value}{suffix}
+    <div ref={ref} className={`stat-enter text-center${entered ? ' stat-enter--in' : ''}`}>
+      <div className="text-2xl md:text-3xl font-bold text-strong tabular-nums">
+        <LockNumber value={value} play={play} />
       </div>
       <div className="text-xs md:text-sm text-slate-600 dark:text-slate-400 mt-1 transition-colors duration-300">
         {label}
@@ -38,7 +48,7 @@ function StatNumber({ target, suffix, label, enabled }) {
 function Typewriter({ text, active }) {
   const ref = useRef(null);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = ref.current;
     if (!el || !active) return;
     let reduced = false;
@@ -92,7 +102,9 @@ function Typewriter({ text, active }) {
     };
   }, [text, active]);
 
-  return <span ref={ref}>{text}</span>;
+  // Invisible hasta que empieza a escribirse, para que no se vea el párrafo
+  // completo un instante antes de borrarse.
+  return <span ref={ref} style={active ? undefined : { visibility: 'hidden' }}>{text}</span>;
 }
 
 const HeroSection = React.memo(({ shouldLoadSpline }) => {
@@ -109,7 +121,9 @@ const HeroSection = React.memo(({ shouldLoadSpline }) => {
   const cvFeedbackTimer = useRef(null);
   const splineRef = useRef(null);
 
-  const fullText = useMemo(() => t('hero.description'), [t]);
+  // U+2060 (invisible) tras cada guión: evita que "RAG-based" o "fine-tuning"
+  // se partan entre dos líneas.
+  const fullText = useMemo(() => t('hero.description').replace(/-/g, '-\u2060'), [t]);
 
   // Política de escena (red, memoria, CPU, WebGL, historial) — solo cliente
   useEffect(() => {
@@ -187,15 +201,15 @@ const HeroSection = React.memo(({ shouldLoadSpline }) => {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 items-center">
           {/* Contenido de texto - Izquierda */}
           <div className="relative z-10 text-center xl:text-left">
-            <p className="text-2xl md:text-3xl text-black dark:text-slate-100 mb-2 font-medium transition-colors duration-300">
+            <p className="text-2xl md:text-3xl text-strong mb-2 font-medium transition-colors duration-300">
               {t('hero.name')}
             </p>
             <TypefaceTitle
               text={t('hero.title')}
-              className="hero-title text-display text-black dark:text-white mb-6"
+              className="hero-title text-display text-strong mb-6"
               enabled={bootDone}
             />
-            <p className="text-body-lg text-slate-600 dark:text-slate-100 max-w-prose mx-auto xl:mx-0 mb-5 md:mb-6 min-h-[80px] text-pretty hyphens-auto transition-colors duration-300">
+            <p className="text-body-lg text-slate-600 dark:text-slate-300 max-w-prose mx-auto xl:mx-0 mb-5 md:mb-6 min-h-[80px] text-pretty hyphens-auto transition-colors duration-300">
               <Typewriter text={fullText} active={bootDone} />
               <span className="animate-pulse">|</span>
             </p>
@@ -219,9 +233,9 @@ const HeroSection = React.memo(({ shouldLoadSpline }) => {
                 <span className="swap-btn-bg" />
                 <span className="swap-btn-icon">
                   {cvDownloaded ? (
-                    <CheckCircle2 className="w-5 h-5 text-white" aria-hidden="true" />
+                    <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                   ) : (
-                    <Briefcase className="w-5 h-5 text-white" aria-hidden="true" />
+                    <FileText className="w-5 h-5" aria-hidden="true" />
                   )}
                 </span>
                 <span className="swap-btn-text">
@@ -236,25 +250,25 @@ const HeroSection = React.memo(({ shouldLoadSpline }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="w-12 h-12 rounded-full border-2 border-black dark:border-white flex items-center justify-center transition-all duration-300 transform hover:scale-105 hover:bg-black dark:hover:bg-white group/icon shadow-card"
+                  className="w-12 h-12 rounded-full border-2 border-[var(--btn-primary)] flex items-center justify-center transition-all duration-300 transform hover:scale-105 hover:bg-[var(--btn-primary)] group/icon shadow-card"
                 >
-                  <Linkedin className="w-5 h-5 text-black dark:text-white group-hover/icon:text-white dark:group-hover/icon:text-black" aria-hidden="true" />
+                  <Linkedin className="w-5 h-5 text-[var(--btn-primary)] group-hover/icon:text-[var(--btn-on-primary)]" aria-hidden="true" />
                 </a>
                 <a
                   href={SOCIAL.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="w-12 h-12 rounded-full border-2 border-black dark:border-white flex items-center justify-center transition-all duration-300 transform hover:scale-105 hover:bg-black dark:hover:bg-white group/icon shadow-card"
+                  className="w-12 h-12 rounded-full border-2 border-[var(--btn-primary)] flex items-center justify-center transition-all duration-300 transform hover:scale-105 hover:bg-[var(--btn-primary)] group/icon shadow-card"
                 >
-                  <Github className="w-5 h-5 text-black dark:text-white group-hover/icon:text-white dark:group-hover/icon:text-black" aria-hidden="true" />
+                  <Github className="w-5 h-5 text-[var(--btn-primary)] group-hover/icon:text-[var(--btn-on-primary)]" aria-hidden="true" />
                 </a>
                 <a
                   href={`mailto:${SOCIAL.email}`}
                   aria-label="Email Mateo"
-                  className="w-12 h-12 rounded-full border-2 border-black dark:border-white flex items-center justify-center transition-all duration-300 transform hover:scale-105 hover:bg-black dark:hover:bg-white group/icon shadow-card"
+                  className="w-12 h-12 rounded-full border-2 border-[var(--btn-primary)] flex items-center justify-center transition-all duration-300 transform hover:scale-105 hover:bg-[var(--btn-primary)] group/icon shadow-card"
                 >
-                  <Mail className="w-5 h-5 text-black dark:text-white group-hover/icon:text-white dark:group-hover/icon:text-black" aria-hidden="true" />
+                  <Mail className="w-5 h-5 text-[var(--btn-primary)] group-hover/icon:text-[var(--btn-on-primary)]" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -262,11 +276,11 @@ const HeroSection = React.memo(({ shouldLoadSpline }) => {
             {/* Estadisticas */}
             <div className="grid grid-cols-3 gap-3 md:gap-6">
               {[
-                { target: 3, suffix: '+', label: t('hero.stats.experience') },
-                { target: 15, suffix: '+', label: t('hero.stats.projects') },
-                { target: 30, suffix: '+', label: t('hero.stats.technologies') }
+                { value: '2.5+', label: t('hero.stats.experience') },
+                { value: '15+', label: t('hero.stats.projects') },
+                { value: '30+', label: t('hero.stats.technologies') }
               ].map((stat, i) => (
-                <StatNumber key={i} target={stat.target} suffix={stat.suffix} label={stat.label} enabled={bootDone} />
+                <StatNumber key={i} value={stat.value} label={stat.label} enabled={bootDone} />
               ))}
             </div>
           </div>

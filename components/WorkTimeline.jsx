@@ -54,7 +54,7 @@ function TimelineCard({ item, index, isLast, t, registerLogoRef }) {
       <div className={`pt-1 ${mobilePadding}`}>
         {/* Role + period */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 flex-wrap">
-          <h3 className="text-lg md:text-xl font-bold text-black dark:text-white">
+          <h3 className="text-lg md:text-xl font-bold text-strong">
             {t(`about.experience.items.${item.key}.role`)}
           </h3>
           <div className="flex items-center gap-1.5 flex-shrink-0">
@@ -92,7 +92,7 @@ function TimelineCard({ item, index, isLast, t, registerLogoRef }) {
           <ul className="mt-4 space-y-2 text-sm md:text-base text-slate-600 dark:text-slate-400">
             {bullets.map((bullet, i) => (
               <li key={i} className="flex gap-2.5 items-start pl-3">
-                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-black dark:bg-white flex-shrink-0" />
+                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-strong flex-shrink-0" />
                 <span className="text-pretty hyphens-auto">{bullet}</span>
               </li>
             ))}
@@ -508,7 +508,7 @@ export default function WorkTimeline({ items, t }) {
   return (
     <section className="section-gap relative z-10 bg-transparent">
       <div className="container-prose">
-        <h2 className="title-glow text-h2 font-bold text-center section-title-mb pb-2 text-black dark:text-white">
+        <h2 className="title-glow text-h2 font-bold text-center section-title-mb pb-2 text-strong">
           {t('about.experience.title')}
         </h2>
 
@@ -516,7 +516,7 @@ export default function WorkTimeline({ items, t }) {
           {/* SVG overlay — draws the timeline line (paths creados en computePaths) */}
           <svg
             ref={svgRef}
-            className={`absolute inset-0 w-full h-full pointer-events-none z-[5] text-black dark:text-white transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute inset-0 w-full h-full pointer-events-none z-[5] text-strong transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
             aria-hidden="true"
           />
 
