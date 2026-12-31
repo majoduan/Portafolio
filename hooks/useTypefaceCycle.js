@@ -11,13 +11,15 @@ import { useEffect } from 'react';
  * fuente → la siguiente ráfaga vuelve a la original, y el ciclo se repite.
  *
  * CLAVE DE LAYOUT — "mantener el espacio, adaptar el tamaño de cada fuente":
- * El espacio que ocupa el título original (Geist) es el de referencia (H0) y NO
- * debe cambiar. Como cada tipografía ocupa un espacio distinto, calculamos para
- * CADA UNA su propio font-size (búsqueda binaria, síncrona ⇒ sin parpadeo) para
- * que su altura renderizada quepa en H0 (considerando el wrap real). Reservamos
- * min-height: H0 y centramos vertical: la caja mide SIEMPRE H0 (igual que el
- * original), así cambiar de fuente nunca empuja el contenido de abajo ni deja
- * huecos. El font-size base nunca se supera (las fuentes solo se reducen).
+ * El espacio que ocupa el título original (Geist) es el de referencia (alto H0,
+ * ancho de la columna) y NO debe cambiar. A igual font-size cada tipografía ocupa
+ * un ancho distinto, así que CADA UNA lleva su propio tamaño: el mayor (sin pasar
+ * del base) con el que todas las líneas caben enteras en la columna. Los saltos de
+ * línea son siempre los de la original, así ninguna fuente parte una palabra ni
+ * pasa el título de dos líneas a una. En vertical se centra lo DIBUJADO (de la
+ * punta de las mayúsculas a la última línea base), no la caja de la fuente, porque
+ * cada una trae márgenes internos distintos. Reservamos min-height: H0, así
+ * cambiar de fuente no empuja el contenido de abajo.
  *
  * Otras decisiones de rendimiento/calidad:
  * - font-family NO es animable: el efecto es un swap discreto del family.
@@ -54,7 +56,7 @@ export function useTypefaceCycle(titleRef, fonts, options = {}) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const N = fonts.length;
-    const sizes = new Array(N).fill(0); // font-size calibrado por fuente (px)
+    const fits = new Array(N).fill(null); // calibración por fuente: { size, lineHeight, shift }
     let cancelled = false;
     let timer = null;
     let inView = true;
@@ -62,6 +64,7 @@ export function useTypefaceCycle(titleRef, fonts, options = {}) {
     let fontsLoaded = false;
     let calibrated = false;
     let bursting = false;
+    let shown = -1;        // fuente que se ve ahora mismo (-1 = original)
     let restFont = -1;     // fuente en reposo actual (-1 = original)
     let target = -1;       // fuente en la que aterrizará la ráfaga en curso
     let resizeTimer = null;
@@ -71,17 +74,19 @@ export function useTypefaceCycle(titleRef, fonts, options = {}) {
     // Secuencia de reposo: -1(original) → 0 → 1 → … → N-1 → -1 → …
     const nextRest = (k) => { const n = k + 1; return n >= N ? -1 : n; };
 
-    // Aplica una fuente con su tamaño calibrado (-1 = original: limpia inline).
+    const block = el.querySelector('[data-title-block]'); // envuelve las palabras
+    const setShift = (px) => { if (block) block.style.transform = px ? `translateY(${px}px)` : ''; };
+
+    // Aplica una fuente con su calibración (-1 = original: limpia inline).
     const applyFont = (idx) => {
-      if (idx < 0) {
-        el.style.fontFamily = '';
-        el.style.fontWeight = '';
-        el.style.fontSize = '';
-      } else {
-        el.style.fontFamily = fonts[idx].family;
-        el.style.fontWeight = String(fonts[idx].weight);
-        el.style.fontSize = sizes[idx] ? `${sizes[idx]}px` : '';
-      }
+      shown = idx;
+      const font = fonts[idx];
+      const fit = fits[idx];
+      el.style.fontFamily = font ? font.family : '';
+      el.style.fontWeight = font ? String(font.weight) : '';
+      el.style.fontSize = fit ? `${fit.size}px` : '';
+      el.style.lineHeight = fit ? String(fit.lineHeight) : '';
+      setShift(fit ? fit.shift : 0);
     };
 
     // Centrado vertical dentro de la caja fija H0 (sin huecos arriba/abajo).
@@ -97,43 +102,106 @@ export function useTypefaceCycle(titleRef, fonts, options = {}) {
       el.style.minHeight = '';
     };
 
-    // Calibración: mide H0 (original) y, por cada fuente, busca el mayor font-size
-    // (≤ base) cuya altura renderizada quepa en H0. Todo síncrono ⇒ sin repintar
-    // estados intermedios ⇒ sin parpadeo. Reserva min-height: H0.
+    // Palabras y espacios del título (ver TypefaceTitle).
+    const words = [...el.querySelectorAll('[data-word]')];
+    const gaps = [...el.querySelectorAll('[data-gap]')];
+    const freeLines = () => {
+      el.style.whiteSpace = '';
+      gaps.forEach((g) => { g.style.display = ''; });
+    };
+
+    // Mide el título tal como está puesto: ancho de la línea más ancha (contando los
+    // trazos que sobresalen: Faster One, Shrikhand…) y, respecto al centro de la
+    // caja, dónde empieza lo dibujado, la última línea base y el trazo más bajo.
+    // `overlap`: cuánto se pisa una línea con la siguiente.
+    const ctx = document.createElement('canvas').getContext('2d');
+    const measure = (lines, center) => {
+      const cs = getComputedStyle(el);
+      const spacing = parseFloat(cs.letterSpacing) || 0;
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const m = { width: 0, top: 0, baseline: 0, bottom: 0, overlap: 0 };
+      lines.forEach((line, i) => {
+        const first = line[0].getBoundingClientRect();
+        const last = line[line.length - 1].getBoundingClientRect();
+        const ink = ctx.measureText(line.map((w) => w.textContent).join(' '));
+        // Va centrada: cuenta doble el lado que más sobresale.
+        const sideInk = Math.max(0, ink.actualBoundingBoxLeft, ink.actualBoundingBoxRight - ink.width - spacing);
+        const baseline = first.top + ink.fontBoundingBoxAscent - center;
+        const top = baseline - ink.actualBoundingBoxAscent;
+        if (i === 0) m.top = top;
+        else m.overlap = Math.max(m.overlap, m.bottom - top);
+        m.width = Math.max(m.width, last.right - first.left + 2 * sideInk);
+        m.baseline = baseline;
+        m.bottom = baseline + ink.actualBoundingBoxDescent;
+      });
+      return m;
+    };
+
+    // Calibración: fija los saltos de línea de la original, mide cada fuente a
+    // tamaño base y, como todo es proporcional al font-size, saca su tamaño con una
+    // regla de tres. Todo síncrono ⇒ sin estados intermedios visibles.
     const calibrate = () => {
+      const current = shown;
       el.style.minHeight = '';
-      // Métricas de referencia con la fuente original a su tamaño base (clamp).
-      el.style.fontFamily = '';
-      el.style.fontWeight = '';
-      el.style.fontSize = '';
-      const baseSize = parseFloat(getComputedStyle(el).fontSize) || 16;
-      const H0 = el.getBoundingClientRect().height;
-      const FIT = H0 + 0.5; // tolerancia sub-pixel
+      freeLines();
+      applyFont(-1);
+      const cs = getComputedStyle(el);
+      const baseSize = parseFloat(cs.fontSize) || 16;
+      const baseLineHeight = (parseFloat(cs.lineHeight) || baseSize) / baseSize;
+      const box = el.getBoundingClientRect();
+      const H0 = box.height;
+      const center = box.top + H0 / 2;
+      const available = el.clientWidth;
+
+      // Líneas de la original: una palabra más abajo que la anterior abre línea.
+      const lines = [];
+      let top = null;
+      words.forEach((word, i) => {
+        const y = word.getBoundingClientRect().top;
+        const breaks = top !== null && y - top > baseSize / 2;
+        if (top === null || breaks) { lines.push([word]); top = y; }
+        else lines[lines.length - 1].push(word);
+        if (breaks) gaps[i - 1].style.display = 'block';
+      });
+      el.style.whiteSpace = 'nowrap';
+
+      const original = measure(lines, center);
+      const target = (original.top + original.baseline) / 2; // centro óptico común
+      // Cuánto puede asomar lo dibujado sin tocar el nombre (arriba) ni el texto (abajo).
+      const roomAbove = H0 / 2 + target + Math.min(6, baseSize * 0.1);
+      const roomBelow = H0 / 2 - target + Math.min(16, baseSize * 0.25);
 
       for (let i = 0; i < N; i++) {
         el.style.fontFamily = fonts[i].family;
         el.style.fontWeight = String(fonts[i].weight);
-
-        // ¿Cabe ya a tamaño base? (la mayoría de condensadas/normales).
         el.style.fontSize = `${baseSize}px`;
-        if (el.getBoundingClientRect().height <= FIT) {
-          sizes[i] = baseSize;
-        } else {
-          // Búsqueda binaria del mayor tamaño con altura ≤ H0.
-          let lo = 6, hi = baseSize, best = 6;
-          for (let it = 0; it < 7; it++) {
-            const mid = (lo + hi) / 2;
-            el.style.fontSize = `${mid}px`;
-            if (el.getBoundingClientRect().height <= FIT) { best = mid; lo = mid; }
-            else { hi = mid; }
-          }
-          sizes[i] = best;
+        el.style.lineHeight = String(baseLineHeight);
+        let m = measure(lines, center);
+        let lineHeight = baseLineHeight;
+        if (m.overlap > 0) { // trazos altos (Pacifico): separa las líneas lo justo
+          lineHeight += m.overlap / baseSize + 0.02;
+          el.style.lineHeight = String(lineHeight);
+          // La caja puede crecer: mide desde su propio centro.
+          const grown = el.getBoundingClientRect();
+          m = measure(lines, grown.top + grown.height / 2);
         }
+        const middle = (m.top + m.baseline) / 2;
+        const scale = Math.min(
+          1,
+          available / m.width,
+          H0 / (lines.length * lineHeight * baseSize),
+          roomAbove / (middle - m.top),
+          roomBelow / (m.bottom - middle)
+        );
+        fits[i] = {
+          size: Math.floor(baseSize * scale * 10) / 10,
+          lineHeight,
+          shift: Math.round((target - middle * scale) * 10) / 10,
+        };
       }
 
-      // Restaura la fuente en reposo y fija la caja a H0.
-      el.style.fontSize = '';
-      applyFont(restFont);
+      // Restaura la fuente que se estaba viendo y fija la caja a H0.
+      applyFont(current);
       el.style.minHeight = `${Math.ceil(H0)}px`;
       calibrated = true;
     };
@@ -211,8 +279,9 @@ export function useTypefaceCycle(titleRef, fonts, options = {}) {
     };
 
     // --- Observers (pausa fuera de viewport / pestaña oculta) ---
-    const io = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
+    const io = new IntersectionObserver((entries) => {
+      // Pueden llegar varios avisos juntos (salir y volver rápido): vale el último.
+      inView = entries[entries.length - 1].isIntersecting;
       if (inView) resume(); else pause();
     }, { threshold: 0 });
     io.observe(el);
@@ -225,7 +294,7 @@ export function useTypefaceCycle(titleRef, fonts, options = {}) {
 
     const onResize = () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => { if (calibrated && !bursting) calibrate(); }, 200);
+      resizeTimer = setTimeout(() => { if (calibrated) calibrate(); }, 200);
     };
     window.addEventListener('resize', onResize);
 
@@ -242,6 +311,7 @@ export function useTypefaceCycle(titleRef, fonts, options = {}) {
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('resize', onResize);
       applyFont(-1);
+      freeLines();
       clearBox();
     };
   }, [titleRef, fonts, text, enabled, initialDelay, deadTimeMin, deadTimeMax, swapMs, maxSweep]);

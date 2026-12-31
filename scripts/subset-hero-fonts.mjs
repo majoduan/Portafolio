@@ -1,4 +1,4 @@
-// Descarga subconjuntos (solo los glifos del título del hero) de las 20
+// Descarga subconjuntos (solo los glifos del título del hero) de las
 // tipografías decorativas del efecto "typeface cycle".
 //
 // Antes: next/font/google traía cada familia COMPLETA (169 woff2 = 2,9 MB en
@@ -8,7 +8,8 @@
 // esos glifos (+ alfabeto básico y acentos por si el título cambia): 2–6 KB
 // por familia. Se cargan con next/font/local desde assets/fonts/hero/.
 //
-// Uso: node scripts/subset-hero-fonts.mjs   (requiere red; idempotente)
+// Uso: node scripts/subset-hero-fonts.mjs   (requiere red; salta las que ya están,
+//      --force las vuelve a bajar)
 
 import { mkdirSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -18,11 +19,10 @@ mkdirSync(OUT_DIR, { recursive: true });
 
 // [familia, peso] — mismo orden/pesos que lib/heroFonts.js
 const FAMILIES = [
-  ['Bebas Neue', 400], ['Playfair Display', 700], ['Rye', 400], ['Monoton', 400],
-  ['Pacifico', 400], ['Bungee', 400], ['Special Elite', 400], ['Orbitron', 700],
-  ['Pirata One', 400], ['Abril Fatface', 400], ['Anton', 400], ['Lobster', 400],
-  ['Creepster', 400], ['Megrim', 400], ['Shrikhand', 400], ['Faster One', 400],
-  ['Vast Shadow', 400], ['Rampart One', 400], ['Permanent Marker', 400], ['Silkscreen', 400],
+  ['Abril Fatface', 400], ['Pixelify Sans', 700], ['Leckerli One', 400], ['Orbitron', 700],
+  ['Butcherman', 400], ['Megrim', 400], ['Luckiest Guy', 400], ['Special Elite', 400],
+  ['Rampart One', 400], ['New Rocker', 400], ['Rubik Glitch', 400], ['Barrio', 400],
+  ['Permanent Marker', 400], ['Fascinate Inline', 400], ['Rye', 400],
 ];
 
 // Glifos: alfabeto, dígitos, puntuación habitual y acentos ES (título en EN/ES).
@@ -34,6 +34,10 @@ const slug = (family) => family.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 let total = 0;
 for (const [family, weight] of FAMILIES) {
   const file = join(OUT_DIR, `${slug(family)}-${weight}.woff2`);
+  if (existsSync(file) && !process.argv.includes('--force')) {
+    total += statSync(file).size;
+    continue;
+  }
   const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}:wght@${weight}&display=swap&text=${encodeURIComponent(TEXT)}`;
   const css = await (await fetch(cssUrl, { headers: { 'User-Agent': UA } })).text();
   const m = css.match(/src:\s*url\(([^)]+)\)\s*format\('woff2'\)/);

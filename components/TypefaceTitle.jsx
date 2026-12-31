@@ -24,9 +24,21 @@ const TypefaceTitle = React.memo(function TypefaceTitle({ text, className, enabl
   });
 
   return (
-    <h1 ref={ref} className={className}>
-      {value}
-    </h1>
+    // @container: el tamaño del título se limita al ancho de esta caja (.hero-title).
+    // Cada palabra va en un span que no se puede partir, y los espacios en
+    // [data-gap]: el hook los usa para fijar dónde salta de línea el título.
+    <div className="@container">
+      <h1 ref={ref} className={className}>
+        <span data-title-block className="block">
+          {value.split(' ').map((word, i) => (
+            <React.Fragment key={`${i}-${word}`}>
+              {i > 0 && <span data-gap> </span>}
+              <span data-word className="whitespace-nowrap">{word}</span>
+            </React.Fragment>
+          ))}
+        </span>
+      </h1>
+    </div>
   );
 });
 

@@ -519,9 +519,19 @@ html:not(.dark) .spline-container > div {
   max-width: 100%;
 }
 
+/* El título nunca puede ser más ancho que su columna: la palabra más larga
+   ("Full-Stack" 4,8em; "Desarrollador" 6,3em) tiene que caber entera o se parte
+   a media palabra. cqi = 1 % del ancho del contenedor (los <h1> van dentro de un
+   @container), así vale para cualquier pantalla y para una o dos columnas. */
+.hero-title {
+  font-size: min(var(--text-display), 20.4cqi);
+}
+html[lang="es"] .hero-title {
+  font-size: min(var(--text-display), 15.4cqi);
+}
 @media (min-width: 1024px) {
   html[lang="es"] .hero-title {
-    font-size: clamp(3.5rem, 6.5vw, 8rem);
+    font-size: min(clamp(3.5rem, 6.5vw, 8rem), 15.4cqi);
   }
 }
 
@@ -605,63 +615,18 @@ html:not(.dark) .spline-container > div {
   }
 }
 
-/* Rotating title slide animations.
-   Doble-render: durante 'transitioning' renderizamos leaving + incoming
-   superpuestos en grid 1x1 → ambos animan al mismo tiempo, sin dead frames. */
-@keyframes titleSlideOutLeft {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-110%); }
-}
-@keyframes titleSlideInRight {
-  from { transform: translateX(110%); }
-  to   { transform: translateX(0); }
-}
-
-/* Título rotativo de /about. --title-slide-ms la fija RotatingTitle en cada
-   paso: rápido dentro de la ráfaga, 600 ms en el aterrizaje final. */
-.rotating-title-stack {
+/* Título rotativo de /about. Los títulos comparten celda y cada uno se coloca
+   en su puesto con translateX; RotatingTitle mueve la tira entera con una sola
+   animación (los tiempos y curvas están en el componente). */
+.rotating-title-track {
   display: grid;
   grid-template-columns: 1fr;
 }
-.rotating-title-stack > h1 {
-  grid-area: 1 / 1; /* superponer leaving + incoming en la misma celda */
+.rotating-title-track > * {
+  grid-area: 1 / 1;
 }
-
-.rotating-title-leaving {
-  animation: titleSlideOutLeft var(--title-slide-ms, 600ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+.rotating-title-moving {
   will-change: transform;
-  backface-visibility: hidden;
-}
-.rotating-title-incoming {
-  animation: titleSlideInRight var(--title-slide-ms, 600ms) cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-/* Temblor del título rotativo: tres vaivenes que se apagan, pausados y con
-   algo de recorrido. La salida va izquierda → derecha → izquierda y la
-   llegada, invertida, derecha → izquierda → derecha.
-   Ambas terminan en 0 para enlazar sin saltos con el deslizamiento.
-   Amplitud en em: escala con el tamaño del título. */
-@keyframes titleShakeRightFirst {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(0.1em); }
-  50% { transform: translateX(-0.07em); }
-  75% { transform: translateX(0.04em); }
-}
-@keyframes titleShakeLeftFirst {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-0.1em); }
-  50% { transform: translateX(0.07em); }
-  75% { transform: translateX(-0.04em); }
-}
-.rotating-title-shake-out {
-  animation: titleShakeLeftFirst 600ms ease-in-out both;
-}
-.rotating-title-shake-in {
-  animation: titleShakeRightFirst 600ms ease-in-out both;
-}
-.rotating-title-idle {
-  transform: translateX(0);
 }
 
 /* Swap Button - icon/text swap on hover
