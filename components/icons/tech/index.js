@@ -43,3 +43,15 @@ export { default as TurborepoIcon } from './TurborepoIcon';
 export { default as PnpmIcon } from './PnpmIcon';
 export { default as StripeIcon } from './StripeIcon';
 export { default as GithubActionsIcon } from './GithubActionsIcon';
+
+// Security, cloud, testing and AI
+export { default as JwtIcon } from './JwtIcon';
+export { default as AzureIcon } from './AzureIcon';
+export { default as PytestIcon } from './PytestIcon';
+export { default as PlaywrightIcon } from './PlaywrightIcon';
+export { default as CodeQLIcon } from './CodeQLIcon';
+export { default as SemgrepIcon } from './SemgrepIcon';
+export { default as PyTorchIcon } from './PyTorchIcon';
+export { default as HuggingFaceIcon } from './HuggingFaceIcon';
+export { default as ScikitLearnIcon } from './ScikitLearnIcon';
+export { default as ClaudeCodeIcon } from './ClaudeCodeIcon';

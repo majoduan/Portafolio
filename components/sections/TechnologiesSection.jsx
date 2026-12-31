@@ -36,6 +36,7 @@ const TechnologiesSection = React.memo(() => {
   const [lastManualChange, setLastManualChange] = useState(0);
   const [currentTechTab, setCurrentTechTab] = useState(0);
   const [containerHeight, setContainerHeight] = useState('auto');
+  const [isInView, setIsInView] = useState(false);
 
   // Crossfade transition state
   const [transition, setTransition] = useState({ phase: 'idle', fromTab: null, toTab: null });
@@ -49,19 +50,24 @@ const TechnologiesSection = React.memo(() => {
 
   const techCategories = useMemo(() => [
     {
-      id: "backend",
-      title: t('technologies.categories.backend.title'),
-      shortTitle: t('technologies.categories.backend.short')
-    },
-    {
       id: "frontend",
       title: t('technologies.categories.frontend.title'),
       shortTitle: t('technologies.categories.frontend.short')
     },
     {
+      id: "backend",
+      title: t('technologies.categories.backend.title'),
+      shortTitle: t('technologies.categories.backend.short')
+    },
+    {
       id: "databases",
       title: t('technologies.categories.databases.title'),
       shortTitle: t('technologies.categories.databases.short')
+    },
+    {
+      id: "ai",
+      title: t('technologies.categories.ai.title'),
+      shortTitle: t('technologies.categories.ai.short')
     },
     {
       id: "devops",
@@ -76,15 +82,29 @@ const TechnologiesSection = React.memo(() => {
     setLastManualChange(Date.now());
   }, []);
 
+  // Categories have different numbers of cards, so rotating changes the height.
+  // Rotate only while the cards cross the middle of the screen: whatever the
+  // visitor is reading further down must not move.
+  useEffect(() => {
+    const el = techContainerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { rootMargin: '-40% 0px -40% 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   // Auto-rotate tech categories
   useEffect(() => {
-    if (!isManuallyPaused && !isTechCardHovered) {
+    if (isInView && !isManuallyPaused && !isTechCardHovered) {
       const interval = setInterval(() => {
         setActiveTab((prev) => (prev + 1) % techCategories.length);
       }, 7000);
       return () => clearInterval(interval);
     }
-  }, [isManuallyPaused, isTechCardHovered, lastManualChange, techCategories.length]);
+  }, [isInView, isManuallyPaused, isTechCardHovered, lastManualChange, techCategories.length]);
 
   // Trigger crossfade when activeTab changes
   useEffect(() => {
@@ -114,6 +134,11 @@ const TechnologiesSection = React.memo(() => {
     return () => clearTimeout(timer);
   }, [transition.phase, transition.toTab, isMobile, technologies, techCategories]);
 
+  // Texts change length with the language: drop the measured heights
+  useEffect(() => {
+    cachedHeights.current = {};
+  }, [technologies]);
+
   // Calculate and cache tech container height
   useEffect(() => {
     if (!techContainerRef.current || transition.phase !== 'idle') return;
@@ -139,7 +164,7 @@ const TechnologiesSection = React.memo(() => {
     });
 
     return () => cancelAnimationFrame(rafId);
-  }, [currentTechTab, transition.phase, techCategories]);
+  }, [currentTechTab, transition.phase, techCategories, technologies]);
 
   // Recalculate heights on resize
   useEffect(() => {
@@ -181,12 +206,12 @@ const TechnologiesSection = React.memo(() => {
         </h2>
         {/* Tab Navigation Bar */}
         <div className="relative flex justify-center mb-6 border-b border-slate-300 dark:border-slate-700/50 transition-colors duration-300">
-          <div className="flex gap-1 md:gap-2 pr-10">
+          <div className="flex max-md:w-full max-md:justify-between md:gap-1 lg:gap-2 pr-8 md:pr-10">
             {techCategories.map((category, index) => (
               <button
                 key={category.id}
                 onClick={() => handleManualTabChange(index)}
-                className={`px-2 md:px-6 lg:px-8 py-3 md:py-4 relative transition-all duration-300 text-xs md:text-sm lg:text-base max-[374px]:max-w-[72px] max-[374px]:truncate ${
+                className={`px-1 max-[349px]:px-0 md:px-2.5 lg:px-5 xl:px-8 py-3 md:py-4 relative whitespace-nowrap transition-all duration-300 text-[11px] min-[390px]:text-xs md:text-sm lg:text-base ${
                   displayTab === index
                     ? 'text-strong font-bold'
                     : 'text-gray-400 dark:text-gray-400 font-medium group'

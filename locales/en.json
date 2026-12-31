@@ -23,59 +23,35 @@
   "technologies": {
     "title": "Technologies & Tools",
     "categories": {
-      "backend": {
-        "title": "Backend Development",
-        "short": "Backend"
-      },
       "frontend": {
-        "title": "Frontend Development",
+        "title": "Frontend & Mobile",
         "short": "Frontend"
       },
+      "backend": {
+        "title": "Backend",
+        "short": "Backend"
+      },
       "databases": {
-        "title": "Databases",
-        "short": "Databases"
+        "title": "Databases & Cloud",
+        "short": "Data & Cloud"
+      },
+      "ai": {
+        "title": "AI & ML",
+        "short": "AI & ML"
       },
       "devops": {
-        "title": "DevOps & Tools",
+        "title": "DevOps & Testing",
         "short": "DevOps"
       }
     },
     "skills": {
-      "java": {
-        "name": "Java",
-        "description": "Robust backend development"
+      "typescript": {
+        "name": "TypeScript",
+        "description": "Typed JavaScript"
       },
-      "python": {
-        "name": "Python",
-        "description": "Scripting and data analysis"
-      },
-      "csharp": {
-        "name": "C#",
-        "description": ".NET development"
-      },
-      "cplusplus": {
-        "name": "C++",
-        "description": "Systems programming"
-      },
-      "dotnet": {
-        "name": ".NET",
-        "description": "Enterprise framework"
-      },
-      "nodejs": {
-        "name": "Node.js",
-        "description": "JavaScript backend"
-      },
-      "express": {
-        "name": "Express",
-        "description": "Minimalist framework"
-      },
-      "nestjs": {
-        "name": "NestJS",
-        "description": "Scalable framework"
-      },
-      "fastapi": {
-        "name": "FastAPI",
-        "description": "Modern Python APIs"
+      "javascript": {
+        "name": "JavaScript",
+        "description": "Dynamic web development"
       },
       "react": {
         "name": "React",
@@ -87,67 +63,111 @@
       },
       "reactnative": {
         "name": "React Native",
-        "description": "Cross-platform mobile"
-      },
-      "expo": {
-        "name": "Expo",
-        "description": "React Native platform"
-      },
-      "javascript": {
-        "name": "JavaScript",
-        "description": "Dynamic web development"
-      },
-      "typescript": {
-        "name": "TypeScript",
-        "description": "Typed JavaScript"
-      },
-      "html5": {
-        "name": "HTML5",
-        "description": "Modern web structure"
-      },
-      "css3": {
-        "name": "CSS3",
-        "description": "Styles and animations"
+        "description": "Mobile apps with Expo"
       },
       "tailwind": {
         "name": "Tailwind",
         "description": "Utility-first CSS framework"
       },
+      "html": {
+        "name": "HTML",
+        "description": "Modern web structure"
+      },
+      "css": {
+        "name": "CSS",
+        "description": "Styles and animations"
+      },
+      "figma": {
+        "name": "Figma",
+        "description": "Interface design"
+      },
+      "python": {
+        "name": "Python",
+        "description": "Backend services and scripting"
+      },
+      "fastapi": {
+        "name": "FastAPI",
+        "description": "REST APIs in Python"
+      },
+      "nodejs": {
+        "name": "Node.js",
+        "description": "JavaScript backend"
+      },
+      "express": {
+        "name": "Express",
+        "description": "REST APIs in Node.js"
+      },
+      "typescriptBackend": {
+        "name": "TypeScript",
+        "description": "Typed Node.js services"
+      },
+      "java": {
+        "name": "Java",
+        "description": "Object-oriented development"
+      },
+      "csharp": {
+        "name": "C#",
+        "description": ".NET development"
+      },
+      "oauth": {
+        "name": "OAuth 2.0 / JWT",
+        "description": "Authentication and access"
+      },
       "postgresql": {
         "name": "PostgreSQL",
         "description": "Relational database"
-      },
-      "mysql": {
-        "name": "MySQL",
-        "description": "Relational database"
-      },
-      "sqlserver": {
-        "name": "SQL Server",
-        "description": "Enterprise database"
       },
       "supabase": {
         "name": "Supabase",
         "description": "Postgres backend platform"
       },
-      "drizzle": {
-        "name": "Drizzle ORM",
-        "description": "Type-safe ORM"
+      "mysql": {
+        "name": "MySQL",
+        "description": "Relational database"
       },
       "mongodb": {
         "name": "MongoDB",
         "description": "NoSQL database"
       },
-      "oracle": {
-        "name": "Oracle",
+      "sqlserver": {
+        "name": "SQL Server",
         "description": "Enterprise database"
       },
-      "sqlite": {
-        "name": "SQLite",
-        "description": "Embedded database"
+      "aws": {
+        "name": "AWS",
+        "description": "Amazon cloud services"
       },
-      "firebird": {
-        "name": "Firebird",
-        "description": "SQL database"
+      "azure": {
+        "name": "Azure",
+        "description": "Microsoft cloud services"
+      },
+      "vercel": {
+        "name": "Vercel",
+        "description": "Web hosting and deploys"
+      },
+      "pythonAi": {
+        "name": "Python",
+        "description": "Model training"
+      },
+      "pytorch": {
+        "name": "PyTorch",
+        "description": "Neural networks"
+      },
+      "huggingface": {
+        "name": "Hugging Face",
+        "description": "LLM fine-tuning with LoRA"
+      },
+      "scikitlearn": {
+        "name": "scikit-learn",
+        "description": "Classic machine learning"
+      },
+      "pandas": {
+        "name": "pandas",
+        "description": "Data cleaning and analysis"
+      },
+      "claudecode": {
+        "name": "Claude Code",
+        "description": "AI-assisted development"
       },
       "docker": {
         "name": "Docker",
@@ -159,36 +179,28 @@
       },
       "githubactions": {
         "name": "GitHub Actions",
-        "description": "CI/CD automation"
+        "description": "CI/CD pipelines"
       },
-      "vercel": {
-        "name": "Vercel",
-        "description": "Cloud-based platform"
+      "playwright": {
+        "name": "Playwright",
+        "description": "End-to-end testing"
       },
-      "figma": {
-        "name": "Figma",
-        "description": "Interface design"
+      "pytest": {
+        "name": "pytest",
+        "description": "Python testing"
       },
-      "aws": {
-        "name": "AWS",
-        "description": "Cloud services"
+      "codeql": {
+        "name": "CodeQL",
+        "description": "Code security analysis"
       },
-      "turborepo": {
-        "name": "Turborepo",
-        "description": "Monorepo build system"
-      },
-      "pnpm": {
-        "name": "pnpm",
-        "description": "Fast package manager"
-      },
-      "stripe": {
-        "name": "Stripe",
-        "description": "Payment processing"
+      "semgrep": {
+        "name": "Semgrep",
+        "description": "Static code analysis"
       }
     }
   },
   "integrations": {
-    "title": "Beyond the stack"
+    "title": "APIs & Integrations"
   },
   "certificates": {
     "title": "Certificates & Recognition",
@@ -632,10 +644,11 @@
     }
   },
   "techCard": {
-    "experience": "Experience",
-    "experienceShort": "Exp",
     "years": "years",
-    "ofExp": "of Exp"
+    "months": "months",
+    "full": "of total experience",
+    "medium": "of total exp.",
+    "compact": "total experience"
   },
   "contact": {
     "title": "Let's Connect",

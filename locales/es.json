@@ -23,59 +23,35 @@
   "technologies": {
     "title": "Tecnologías & Herramientas",
     "categories": {
-      "backend": {
-        "title": "Desarrollo Backend",
-        "short": "Backend"
-      },
       "frontend": {
-        "title": "Desarrollo Frontend",
+        "title": "Frontend & Móvil",
         "short": "Frontend"
       },
+      "backend": {
+        "title": "Backend",
+        "short": "Backend"
+      },
       "databases": {
-        "title": "Bases de Datos",
-        "short": "Bases de Datos"
+        "title": "Bases de Datos & Cloud",
+        "short": "Datos & Cloud"
+      },
+      "ai": {
+        "title": "IA & ML",
+        "short": "IA & ML"
       },
       "devops": {
-        "title": "DevOps y Herramientas",
+        "title": "DevOps & Testing",
         "short": "DevOps"
       }
     },
     "skills": {
-      "java": {
-        "name": "Java",
-        "description": "Desarrollo backend robusto"
+      "typescript": {
+        "name": "TypeScript",
+        "description": "JavaScript con tipos"
       },
-      "python": {
-        "name": "Python",
-        "description": "Scripting y análisis de datos"
-      },
-      "csharp": {
-        "name": "C#",
-        "description": "Desarrollo .NET"
-      },
-      "cplusplus": {
-        "name": "C++",
-        "description": "Programación de sistemas"
-      },
-      "dotnet": {
-        "name": ".NET",
-        "description": "Framework empresarial"
-      },
-      "nodejs": {
-        "name": "Node.js",
-        "description": "Backend en JavaScript"
-      },
-      "express": {
-        "name": "Express",
-        "description": "Framework minimalista"
-      },
-      "nestjs": {
-        "name": "NestJS",
-        "description": "Framework escalable"
-      },
-      "fastapi": {
-        "name": "FastAPI",
-        "description": "APIs modernas en Python"
+      "javascript": {
+        "name": "JavaScript",
+        "description": "Desarrollo web dinámico"
       },
       "react": {
         "name": "React",
@@ -87,67 +63,111 @@
       },
       "reactnative": {
         "name": "React Native",
-        "description": "Mobile multiplataforma"
-      },
-      "expo": {
-        "name": "Expo",
-        "description": "Plataforma React Native"
-      },
-      "javascript": {
-        "name": "JavaScript",
-        "description": "Desarrollo web dinámico"
-      },
-      "typescript": {
-        "name": "TypeScript",
-        "description": "JavaScript con tipos"
-      },
-      "html5": {
-        "name": "HTML5",
-        "description": "Estructura web moderna"
-      },
-      "css3": {
-        "name": "CSS3",
-        "description": "Estilos y animaciones"
+        "description": "Apps móviles con Expo"
       },
       "tailwind": {
         "name": "Tailwind",
         "description": "Framework CSS utility-first"
       },
+      "html": {
+        "name": "HTML",
+        "description": "Estructura web moderna"
+      },
+      "css": {
+        "name": "CSS",
+        "description": "Estilos y animaciones"
+      },
+      "figma": {
+        "name": "Figma",
+        "description": "Diseño de interfaces"
+      },
+      "python": {
+        "name": "Python",
+        "description": "Servicios backend y scripting"
+      },
+      "fastapi": {
+        "name": "FastAPI",
+        "description": "APIs REST en Python"
+      },
+      "nodejs": {
+        "name": "Node.js",
+        "description": "Backend en JavaScript"
+      },
+      "express": {
+        "name": "Express",
+        "description": "APIs REST en Node.js"
+      },
+      "typescriptBackend": {
+        "name": "TypeScript",
+        "description": "Servicios Node.js con tipos"
+      },
+      "java": {
+        "name": "Java",
+        "description": "Backend orientado a objetos"
+      },
+      "csharp": {
+        "name": "C#",
+        "description": "Desarrollo .NET"
+      },
+      "oauth": {
+        "name": "OAuth 2.0 / JWT",
+        "description": "Autenticación y accesos"
+      },
       "postgresql": {
         "name": "PostgreSQL",
         "description": "Base de datos relacional"
-      },
-      "mysql": {
-        "name": "MySQL",
-        "description": "Base de datos relacional"
-      },
-      "sqlserver": {
-        "name": "SQL Server",
-        "description": "Base de datos empresarial"
       },
       "supabase": {
         "name": "Supabase",
         "description": "Backend con Postgres"
       },
-      "drizzle": {
-        "name": "Drizzle ORM",
-        "description": "ORM tipado"
+      "mysql": {
+        "name": "MySQL",
+        "description": "Base de datos relacional"
       },
       "mongodb": {
         "name": "MongoDB",
         "description": "Base de datos NoSQL"
       },
-      "oracle": {
-        "name": "Oracle",
+      "sqlserver": {
+        "name": "SQL Server",
         "description": "Base de datos empresarial"
       },
-      "sqlite": {
-        "name": "SQLite",
-        "description": "Base de datos embebida"
+      "aws": {
+        "name": "AWS",
+        "description": "Servicios cloud de Amazon"
       },
-      "firebird": {
-        "name": "Firebird",
-        "description": "Base de datos SQL"
+      "azure": {
+        "name": "Azure",
+        "description": "Servicios cloud de Microsoft"
+      },
+      "vercel": {
+        "name": "Vercel",
+        "description": "Hosting y despliegues web"
+      },
+      "pythonAi": {
+        "name": "Python",
+        "description": "Entrenamiento de modelos"
+      },
+      "pytorch": {
+        "name": "PyTorch",
+        "description": "Redes neuronales"
+      },
+      "huggingface": {
+        "name": "Hugging Face",
+        "description": "Fine-tuning de LLMs con LoRA"
+      },
+      "scikitlearn": {
+        "name": "scikit-learn",
+        "description": "Machine learning clásico"
+      },
+      "pandas": {
+        "name": "pandas",
+        "description": "Limpieza y análisis de datos"
+      },
+      "claudecode": {
+        "name": "Claude Code",
+        "description": "Desarrollo asistido por IA"
       },
       "docker": {
         "name": "Docker",
@@ -159,36 +179,28 @@
       },
       "githubactions": {
         "name": "GitHub Actions",
-        "description": "Automatización CI/CD"
+        "description": "Pipelines de CI/CD"
       },
-      "vercel": {
-        "name": "Vercel",
-        "description": "Plataforma en la nube"
+      "playwright": {
+        "name": "Playwright",
+        "description": "Pruebas end-to-end"
       },
-      "figma": {
-        "name": "Figma",
-        "description": "Diseño de interfaces"
+      "pytest": {
+        "name": "pytest",
+        "description": "Pruebas en Python"
       },
-      "aws": {
-        "name": "AWS",
-        "description": "Servicios en la nube"
+      "codeql": {
+        "name": "CodeQL",
+        "description": "Análisis de seguridad"
       },
-      "turborepo": {
-        "name": "Turborepo",
-        "description": "Sistema de build monorepo"
-      },
-      "pnpm": {
-        "name": "pnpm",
-        "description": "Gestor de paquetes eficiente"
-      },
-      "stripe": {
-        "name": "Stripe",
-        "description": "Procesamiento de pagos"
+      "semgrep": {
+        "name": "Semgrep",
+        "description": "Análisis estático de código"
       }
     }
   },
   "integrations": {
-    "title": "Más allá del stack"
+    "title": "APIs & Integraciones"
   },
   "certificates": {
     "title": "Certificados & Reconocimientos",
@@ -632,10 +644,11 @@
     }
   },
   "techCard": {
-    "experience": "Experiencia",
-    "experienceShort": "Exp",
     "years": "años",
-    "ofExp": "de Exp"
+    "months": "meses",
+    "full": "de experiencia total",
+    "medium": "de exp. total",
+    "compact": "experiencia total"
   },
   "contact": {
     "title": "Conectemos",
